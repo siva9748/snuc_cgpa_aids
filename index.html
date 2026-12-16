@@ -468,12 +468,43 @@
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 
     .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
       font-size: 0.72rem;
       color: var(--muted);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .cia-toggle {
+      background: none;
+      border: none;
+      color: var(--accent-bright);
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+      opacity: 0.75;
+      transition: opacity 0.15s ease;
+    }
+
+    .cia-toggle:hover { opacity: 1; }
+
+    input[type="number"]::placeholder {
+      color: var(--muted);
+      opacity: 0.55;
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    input[type="number"].is-skipped {
+      background: rgba(16, 21, 30, 0.45);
+      border-style: dashed;
+      color: var(--muted);
     }
 
     input[type="number"] {
@@ -877,9 +908,8 @@
       .kpi-value small { font-size: 0.8rem; }
       .kpi-sub { font-size: 0.72rem; }
 
-      .toolbar { flex-direction: column; align-items: stretch; padding: 12px; gap: 12px; margin-bottom: 14px; }
-      .toolbar-group { display: grid; grid-template-columns: repeat(2, 1fr); }
-      #presetGroup { grid-template-columns: repeat(3, 1fr); }
+      .toolbar { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; margin-bottom: 14px; }
+      .toolbar-group { display: grid; grid-template-columns: repeat(3, 1fr); }
       .toolbar-label { grid-column: 1 / -1; }
       .toolbar-group .btn { padding: 8px 6px; font-size: 0.8rem; white-space: normal; line-height: 1.2; }
 
@@ -969,13 +999,8 @@
 
     <!-- Toolbar (Sem 1 & Sem 2) -->
     <div class="toolbar" id="toolbar">
-      <div class="toolbar-group">
-        <span class="toolbar-label">Theory + Lab Split</span>
-        <button class="btn active" id="mode6040" type="button">R2025 60:40</button>
-        <button class="btn" id="mode5050" type="button">50:50 Theory</button>
-      </div>
+      <span class="toolbar-label">Quick Fill</span>
       <div class="toolbar-group" id="presetGroup">
-        <span class="toolbar-label">Quick Fill</span>
         <button class="btn" data-preset="allA" type="button">All A (8.0)</button>
         <button class="btn" data-preset="allAp" type="button">All A+ (9.0)</button>
         <button class="btn" data-preset="allO" type="button">All O (10)</button>
@@ -1019,7 +1044,7 @@
     </div>
 
     <footer class="footer-bar">
-      <p class="note">Auto-saved locally • EAA 1 &amp; 2 excluded from SGPA/CGPA</p>
+      <p class="note">Auto-saved locally • Totals rounded to nearest integer (SNUC R2025) • Leave CIA 2 blank for single-CIA courses • EAA excluded</p>
       <p class="credits">by Sivasujay</p>
     </footer>
   </div>
@@ -1034,7 +1059,6 @@
 
     const DEFAULT_STATE = {
       activeTab: "sem1",
-      labMode: "6040",
       sem1: [
         { id: "eng",   name: "Communicative English",                credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
         { id: "math1", name: "Mathematics I",                        credits: 4, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
@@ -1090,7 +1114,13 @@
     const fmt = (n) => (Math.round(n * 10) / 10).toString();
 
     /* ---------------- Calculations ---------------- */
-    function calcCourse(c, labMode) {
+    function getAvgCia(c) {
+      return c.cia2 === null || c.cia2 === "" || c.cia2 === undefined
+        ? c.cia1
+        : (c.cia1 + c.cia2) / 2;
+    }
+
+    function calcCourse(c) {
       let total = 0;
       let internalLabel = "";
       let eseFail = false;
@@ -1099,21 +1129,24 @@
         total = c.labCia + c.labEse;
         internalLabel = `Lab CIA ${fmt(c.labCia)}/60 • Lab ESE ${fmt(c.labEse)}/40`;
         eseFail = c.labEse < 16;
-      } else if (c.type === "theory_lab" && labMode === "6040") {
-        const avgCia = (c.cia1 + c.cia2) / 2;
+      } else if (c.type === "theory_lab") {
+        const avgCia = getAvgCia(c);
         const thInt = (avgCia / 20) * 10 + (c.mid / 50) * 20;
         total = thInt + c.lab + (c.ese / 100) * 30;
-        internalLabel = `Theory Int ${thInt.toFixed(1)}/30 • Lab ${fmt(c.lab)}/40`;
+        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
+        internalLabel = `Theory Int ${thInt.toFixed(1)}/30${ciaNote} • Lab ${fmt(c.lab)}/40`;
         eseFail = c.ese < 40;
       } else {
-        const avgCia = (c.cia1 + c.cia2) / 2;
+        const avgCia = getAvgCia(c);
         const internal = avgCia + (c.mid / 50) * 30;
         total = internal + (c.ese / 100) * 50;
-        internalLabel = `Internal ${internal.toFixed(1)}/50`;
+        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
+        internalLabel = `Internal ${internal.toFixed(1)}/50${ciaNote}`;
         eseFail = c.ese < 40;
       }
 
-      const rounded = Math.round(total * 10) / 10;
+      const raw = Math.round(total * 10) / 10;
+      const rounded = Math.round(total);
       let grade = "RA", gp = 0, cls = "g-RA", color = "#e0636e";
 
       if (!eseFail) {
@@ -1125,38 +1158,38 @@
         else if (rounded >= 41) { grade = "P";  gp = 5;  cls = "g-P";  color = "#8c9bb3"; }
       }
 
-      // Required ESE for A (71), A+ (81), O (91)
+      // Required ESE for A (71), A+ (81), O (91) — accounts for SNUC whole-integer rounding (thresh - 0.5)
       const targets = {};
       if (c.type !== "pure_lab") {
-        const is6040 = c.type === "theory_lab" && labMode === "6040";
-        const avgCia = (c.cia1 + c.cia2) / 2;
+        const is6040 = c.type === "theory_lab";
+        const avgCia = getAvgCia(c);
         const secured = is6040
           ? (avgCia / 20) * 10 + (c.mid / 50) * 20 + c.lab
           : avgCia + (c.mid / 50) * 30;
         const weight = is6040 ? 0.30 : 0.50;
 
         for (const [label, thresh] of [["A", 71], ["A+", 81], ["O", 91]]) {
-          const req = Math.max(40, Math.ceil((thresh - secured) / weight - 1e-9));
+          const req = Math.max(40, Math.ceil((thresh - 0.5 - secured) / weight - 1e-9));
           if (req > 100) targets[label] = { req: null, max: 100, impossible: true, met: false };
           else targets[label] = { req, max: 100, impossible: false, met: c.ese >= req };
         }
       } else {
         const tA = { A: 71, "A+": 81, O: 91 };
         for (const [label, thresh] of Object.entries(tA)) {
-          const req = Math.max(16, Math.ceil(thresh - c.labCia - 1e-9));
+          const req = Math.max(16, Math.ceil(thresh - 0.5 - c.labCia - 1e-9));
           if (req > 40) targets[label] = { req: null, max: 40, impossible: true, met: false };
           else targets[label] = { req, max: 40, impossible: false, met: c.labEse >= req };
         }
       }
 
-      return { total: rounded, grade, gp, cls, color, internalLabel, targets, eseFail };
+      return { total: rounded, raw, grade, gp, cls, color, internalLabel, targets, eseFail };
     }
 
     function calcSemester(courses) {
       let totalCredits = 0;
       let totalPoints = 0;
       const results = courses.map(c => {
-        const res = calcCourse(c, state.labMode);
+        const res = calcCourse(c);
         totalCredits += c.credits;
         totalPoints += c.credits * res.gp;
         return { course: c, res };
@@ -1235,13 +1268,28 @@
         const fill = row.querySelector(".bar-fill");
         fill.style.width = Math.min(100, Math.max(0, res.total)) + "%";
         fill.style.backgroundColor = res.color;
-        row.querySelector(".chart-score").innerHTML =
-          `${res.total.toFixed(1)} <span style="color:${res.color}">${res.grade}</span>`;
+        const scoreEl = row.querySelector(".chart-score");
+        scoreEl.title = `Exact: ${res.raw.toFixed(1)} → Rounded: ${res.total}`;
+        scoreEl.innerHTML = `${res.total} <span style="color:${res.color}">${res.grade}</span>`;
       });
     }
 
     function numField(semKey, idx, field, label, value) {
       const id = `f-${semKey}-${idx}-${field}`;
+      if (field === "cia2") {
+        const isSkipped = value === null || value === "" || value === undefined;
+        return `
+          <div class="field">
+            <label for="${id}">
+              <span>${label}</span>
+              <button type="button" class="cia-toggle js-cia2-toggle" data-sem="${semKey}" data-idx="${idx}"
+                title="${isSkipped ? "Re-enable CIA 2" : "Skip CIA 2 (Single-CIA course)"}">${isSkipped ? "+Add" : "1 CIA"}</button>
+            </label>
+            <input id="${id}" type="number" inputmode="decimal" min="0" max="${LIMITS[field]}" step="0.5"
+              value="${isSkipped ? "" : value}" placeholder="1 CIA" class="${isSkipped ? "is-skipped" : ""}"
+              data-sem="${semKey}" data-idx="${idx}" data-field="${field}" />
+          </div>`;
+      }
       return `
         <div class="field">
           <label for="${id}">${label}</label>
@@ -1280,7 +1328,7 @@
           </div>
           ${sliderBlock(semKey, idx, "labEse", "Lab End-Sem (ESE)", course.labEse)}`;
       } else {
-        const showLab = course.type === "theory_lab" && state.labMode === "6040";
+        const showLab = course.type === "theory_lab";
         body = `
           <div class="inputs-row">
             ${numField(semKey, idx, "cia1", "CIA 1 (/20)", course.cia1)}
@@ -1317,10 +1365,20 @@
       const prevGrade = pill.dataset.grade;
       pill.dataset.grade = res.grade;
       pill.className = "grade-pill js-pill " + res.cls;
-      pill.textContent = `${res.grade} • ${res.total.toFixed(1)}`;
+      pill.title = `Exact: ${res.raw.toFixed(1)} → Rounded: ${res.total}`;
+      pill.textContent = `${res.grade} • ${res.total}`;
       if (animateGrade && prevGrade && prevGrade !== res.grade) {
         void pill.offsetWidth;
         pill.classList.add("pill-pop");
+      }
+
+      const cia2Input = card.querySelector('[data-field="cia2"]');
+      const cia2Btn = card.querySelector(".js-cia2-toggle");
+      if (cia2Input && cia2Btn) {
+        const isSkipped = course.cia2 === null;
+        cia2Input.classList.toggle("is-skipped", isSkipped);
+        cia2Btn.textContent = isSkipped ? "+Add" : "1 CIA";
+        cia2Btn.title = isSkipped ? "Re-enable CIA 2" : "Skip CIA 2 (Single-CIA course)";
       }
 
       card.querySelector(".js-meta").textContent =
@@ -1378,7 +1436,7 @@
         <tr>
           <td class="c-course">${course.name}</td>
           <td class="num" data-label="Credits">${course.credits}</td>
-          <td class="num" data-label="Total">${res.total.toFixed(1)}</td>
+          <td class="num" data-label="Total" title="Exact: ${res.raw.toFixed(1)}">${res.total}</td>
           <td class="num" data-label="Grade"><span class="grade-pill ${res.cls}">${res.grade} · ${res.gp}</span></td>
           <td class="num" data-label="Points"><strong>${course.credits * res.gp}</strong></td>
         </tr>`;
@@ -1416,9 +1474,6 @@
         btn.classList.toggle("active", on);
         btn.setAttribute("aria-selected", on ? "true" : "false");
       });
-
-      document.getElementById("mode6040").classList.toggle("active", state.labMode === "6040");
-      document.getElementById("mode5050").classList.toggle("active", state.labMode === "5050");
 
       renderKPIs(stats, true);
 
@@ -1480,15 +1535,6 @@
       });
     });
 
-    function setMode(mode) {
-      if (state.labMode === mode) return;
-      state.labMode = mode;
-      saveState();
-      render();
-    }
-    document.getElementById("mode6040").addEventListener("click", () => setMode("6040"));
-    document.getElementById("mode5050").addEventListener("click", () => setMode("5050"));
-
     document.getElementById("resetBtn").addEventListener("click", () => {
       const show = snapshotAndToast("All marks reset to defaults.");
       const tab = state.activeTab;
@@ -1505,7 +1551,7 @@
       targetSems.forEach(sem => {
         state[sem].forEach(c => {
           if (c.type === "pure_lab") { c.labCia = 0; c.labEse = 0; }
-          else { c.cia1 = 0; c.cia2 = 0; c.mid = 0; c.lab = 0; c.ese = 0; }
+          else { c.cia1 = 0; c.cia2 = c.cia2 === null ? null : 0; c.mid = 0; c.lab = 0; c.ese = 0; }
         });
       });
       saveState();
@@ -1528,7 +1574,7 @@
           if (c.type === "pure_lab") {
             c.labCia = p.labCia; c.labEse = p.labEse;
           } else {
-            c.cia1 = p.cia; c.cia2 = p.cia; c.mid = p.mid;
+            c.cia1 = p.cia; c.cia2 = c.cia2 === null ? null : p.cia; c.mid = p.mid;
             c.lab = c.type === "theory_lab" ? p.lab : 0;
             c.ese = p.ese;
           }
@@ -1554,7 +1600,18 @@
         const n = Number(raw);
         const bad = raw !== "" && (Number.isNaN(n) || n < 0 || n > max);
         el.classList.toggle("invalid", bad);
-        if (raw === "") return; // wait until user types something
+        if (raw === "") {
+          if (field === "cia2") {
+            state[sem][idx].cia2 = null;
+            saveState();
+            const card = el.closest(".course-card");
+            const stats = getStats();
+            updateCard(card, stats[sem].results[idx].course, stats[sem].results[idx].res, true);
+            renderChart(stats[sem]);
+            renderKPIs(stats);
+          }
+          return;
+        }
       }
 
       state[sem][idx][field] = clamp(raw, 0, max);
@@ -1581,6 +1638,16 @@
       const idx = Number(el.dataset.idx);
       if (!sem || !field || Number.isNaN(idx)) return;
       if (el.value === "") {
+        if (field === "cia2") {
+          state[sem][idx].cia2 = null;
+          el.classList.remove("invalid");
+          saveState();
+          const stats = getStats();
+          updateCard(el.closest(".course-card"), stats[sem].results[idx].course, stats[sem].results[idx].res, true);
+          renderChart(stats[sem]);
+          renderKPIs(stats);
+          return;
+        }
         state[sem][idx][field] = 0;
         saveState();
         const stats = getStats();
@@ -1593,8 +1660,32 @@
       el.closest(".course-card").querySelectorAll(`[data-field="${field}"]`).forEach(o => { o.value = state[sem][idx][field]; });
     });
 
-    // Tap a target grade tile to snap ESE directly to the required mark
+    // Tap a target grade tile or single-CIA toggle
     cardsGrid.addEventListener("click", (e) => {
+      const ciaToggle = e.target.closest(".js-cia2-toggle");
+      if (ciaToggle) {
+        e.preventDefault();
+        const sem = ciaToggle.dataset.sem;
+        const idx = Number(ciaToggle.dataset.idx);
+        if (!sem || Number.isNaN(idx)) return;
+        const c = state[sem][idx];
+        const card = ciaToggle.closest(".course-card");
+        const inp = card.querySelector('[data-field="cia2"]');
+        if (c.cia2 === null) {
+          c.cia2 = c.cia1;
+          if (inp) { inp.value = c.cia2; inp.focus(); }
+        } else {
+          c.cia2 = null;
+          if (inp) inp.value = "";
+        }
+        saveState();
+        const stats = getStats();
+        updateCard(card, stats[sem].results[idx].course, stats[sem].results[idx].res, true);
+        renderChart(stats[sem]);
+        renderKPIs(stats);
+        return;
+      }
+
       const tile = e.target.closest(".target-tile");
       if (!tile || tile.disabled) return;
       const card = tile.closest(".course-card");
