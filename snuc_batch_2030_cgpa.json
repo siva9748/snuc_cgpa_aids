@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "institution": "Shiv Nadar University Chennai (SNUC)",
+    "includes": [
+      "School of Engineering (SNUC)",
+      "SSN School of Engineering (SNUC)",
+      "School of Science & Humanities",
+      "School of Commerce and Management"
+    ],
+    "batch": 2030,
+    "intakeYear": 2026,
+    "regulation": "R2026 / Current SNUC UG Curriculum",
+    "semestersIncluded": [1, 2],
+    "generatedAt": "2026-12-16",
+    "aiUsageNotes": "Use departments[].semesters['1'|'2'].courses where coursesComplete is true to pre-populate course rows. When coursesComplete is false, pre-populate known courses and allow the user to add/edit remaining credits up to totalCredits. Always exclude courses with countsInCgpa=false (e.g., EAA/AEA) from SGPA and CGPA denominators."
+  },
+  "gradingSystem": {
+    "scale": 10,
+    "grades": [
+      { "grade": "O", "label": "Outstanding", "gradePoint": 10, "minMarks": 91, "maxMarks": 100, "countsInGpa": true, "isPass": true },
+      { "grade": "A+", "label": "Excellent", "gradePoint": 9, "minMarks": 81, "maxMarks": 90, "countsInGpa": true, "isPass": true },
+      { "grade": "A", "label": "Very Good", "gradePoint": 8, "minMarks": 71, "maxMarks": 80, "countsInGpa": true, "isPass": true },
+      { "grade": "B+", "label": "Good", "gradePoint": 7, "minMarks": 61, "maxMarks": 70, "countsInGpa": true, "isPass": true },
+      { "grade": "B", "label": "Above Average", "gradePoint": 6, "minMarks": 51, "maxMarks": 60, "countsInGpa": true, "isPass": true },
+      { "grade": "P", "label": "Pass", "gradePoint": 5, "minMarks": 41, "maxMarks": 50, "countsInGpa": true, "isPass": true },
+      { "grade": "RA", "label": "Re-Appear", "gradePoint": 0, "minMarks": 0, "maxMarks": 40, "countsInGpa": true, "isPass": false },
+      { "grade": "AB", "label": "Absent", "gradePoint": 0, "minMarks": null, "maxMarks": null, "countsInGpa": true, "isPass": false },
+      { "grade": "SA", "label": "Shortage of Attendance", "gradePoint": null, "minMarks": null, "maxMarks": null, "countsInGpa": false, "isPass": false },
+      { "grade": "W", "label": "Withdrawal", "gradePoint": null, "minMarks": null, "maxMarks": null, "countsInGpa": false, "isPass": false },
+      { "grade": "AU", "label": "Audit", "gradePoint": null, "minMarks": null, "maxMarks": null, "countsInGpa": false, "isPass": true }
+    ],
+    "rules": {
+      "sgpaFormula": "sum(course.credits * gradePoint) / sum(course.credits) for all courses in the semester with countsInCgpa === true and grade.countsInGpa === true",
+      "cgpaFormula": "sum(course.credits * gradePoint) / sum(course.credits) across all completed semesters for courses with countsInCgpa === true and grade.countsInGpa === true",
+      "excludeNonCgpaActivities": true,
+      "reappearReplacesPreviousGrade": true,
+      "decimalPrecision": 2
+    }
+  },
+  "departments": [
+    {
+      "id": "btech-cse",
+      "name": "B.Tech. Computer Science and Engineering",
+      "shortName": "CSE",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": true,
+          "notes": "Official R2026 PDF summary prints 21 credits while the listed course credits sum to 22; allow user override or verify against department handbook.",
+          "courses": [
+            { "code": null, "name": "Mathematics I", "category": "MD", "credits": 4, "ltp": "3-1-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics Lab", "category": "MD", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Introduction to Programming Using C", "category": "MC", "credits": 3, "ltp": "1-0-4", "countsInCgpa": true },
+            { "code": null, "name": "Digital Principles and System Design", "category": "MC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Professional Ethics and Human Values", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Version Control and Collaboration Lab", "category": "SEC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true }
+          ]
+        },
+        "2": {
+          "totalCredits": 20,
+          "cgpaCredits": 20,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "Only partially indexed from R2026 PDF. Remaining ~14 credits include Python for Data Science and core/lab courses.",
+          "courses": [
+            { "code": null, "name": "Statistics & Probability", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "English for Engineers", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-it",
+      "name": "B.Tech. Information Technology",
+      "shortName": "IT",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 22,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 0,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Mathematics I", "category": "MD", "credits": 4, "ltp": "3-1-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Computational Thinking and Problem Solving with Python", "category": "MC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Introduction to Web Programming", "category": "MC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Professional Ethics and Human Values", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics Lab", "category": "MD", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": null, "name": "Linux Fundamentals", "category": "SEC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true }
+          ]
+        },
+        "2": {
+          "totalCredits": 20,
+          "cgpaCredits": 20,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "4 courses (10 credits) confirmed; remaining 10 credits are from core/lab courses in R2026 PDF.",
+          "courses": [
+            { "code": null, "name": "Mathematics II", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "English for Engineers", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Introduction to Game Design", "category": "VAC", "credits": 2, "ltp": "1-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Environmental Engineering", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-aids",
+      "name": "B.Tech. Artificial Intelligence and Data Science",
+      "shortName": "AI & DS",
+      "school": "School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "SNUC B.Tech",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "complete",
+      "semesters": {
+        "1": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": "EN1001", "name": "Communicative English", "category": "HS", "credits": 3, "ltp": "2-1-0", "countsInCgpa": true },
+            { "code": "MA1001", "name": "Linear Algebra", "category": "BS", "credits": 4, "ltp": "3-1-0", "countsInCgpa": true },
+            { "code": "PH1001T", "name": "Engineering Physics", "category": "BS", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": "BS1001", "name": "Environmental Science and Engineering", "category": "BS", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": "CS1001", "name": "Programming in C", "category": "ES", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": "CS1703", "name": "Digital Design + Lab", "category": "ES", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": "CS1801", "name": "Programming in C Lab", "category": "ES", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": "PH1801T", "name": "Engineering Physics Lab", "category": "BS", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": "EA1001T", "name": "Extra Academic Activity (AEA)", "category": "AEA", "credits": 1, "ltp": "0-0-0", "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": "EN1002", "name": "English for Engineers", "category": "HS", "credits": 3, "ltp": "2-1-0", "countsInCgpa": true },
+            { "code": "MA1004", "name": "Statistical Foundations of Data Science", "category": "BS", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": "CS1002", "name": "Programming in Python", "category": "ES", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": "CS1006T", "name": "Data Structures", "category": "PC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": "CS1004", "name": "Computer Organization and Architecture", "category": "ES", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": "CS1704", "name": "Foundations of Data Science + Lab", "category": "PC", "credits": 4, "ltp": "3-0-2", "countsInCgpa": true },
+            { "code": "CS1804T", "name": "Data Structures Lab", "category": "PC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": "CS1802", "name": "Programming in Python Lab", "category": "ES", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": "EA1001T", "name": "Extra Academic Activity (AEA)", "category": "AEA", "credits": 1, "ltp": "0-0-0", "countsInCgpa": false }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-cse-cyber",
+      "name": "B.Tech. Computer Science and Engineering (Cyber Security)",
+      "shortName": "CSE (Cyber Security)",
+      "school": "School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "SNUC B.Tech",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "complete",
+      "semesters": {
+        "1": {
+          "totalCredits": 24,
+          "cgpaCredits": 23,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Mathematics I / Linear Algebra", "category": "MD", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics Lab", "category": "MD", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Problem Solving and Programming in C", "category": "MC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Foundations of Cybersecurity + Lab", "category": "MC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Digital Design + Lab", "category": "MC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 22,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Technical English / English for Engineers", "category": "AEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Mathematics II / Probability and Statistics", "category": "MC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Data Structures + Lab", "category": "MC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Computer Organization and Architecture", "category": "MC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Object-Oriented Programming + Lab (C++)", "category": "MC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Discrete Mathematics", "category": "MC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Shell Scripting", "category": "SEC", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-cse-iot",
+      "name": "B.Tech. Computer Science and Engineering (Internet of Things)",
+      "shortName": "CSE (IoT)",
+      "school": "School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "SNUC B.Tech",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": false,
+          "notes": "Listed courses sum to 21 credits; 2 credits of additional lab/environmental course complete the 23-credit total.",
+          "courses": [
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Mathematics I", "category": "MD", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Problem Solving and Programming in C", "category": "MC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Programming in Python", "category": "ES", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics Lab", "category": "MD", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Programming in Python Lab", "category": "ES", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activities (AEA)", "category": "AEA", "credits": 1, "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": false,
+          "notes": "Course list not fully indexed; allow manual course entry up to 22 CGPA credits + 1 EAA.",
+          "courses": []
+        }
+      }
+    },
+    {
+      "id": "btech-chem",
+      "name": "B.Tech. Chemical Engineering",
+      "shortName": "Chemical",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "complete",
+      "semesters": {
+        "1": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Matrices and Calculus", "category": "MD", "credits": 4, "ltp": "3-1-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Chemistry", "category": "MD", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Graphics", "category": "SEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Introduction to Chemical Engineering", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Professional Ethics and Human Values", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Programming in Python for Data Science", "category": "VAC", "credits": 2, "ltp": "1-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Makers Space Laboratory", "category": "SEC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity 1", "category": "VAC", "credits": 1, "ltp": "0-0-2", "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 24,
+          "cgpaCredits": 23,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Differential Equations and Complex Functions", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Technical Writing", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 4, "ltp": "3-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Environmental Science", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Thermodynamics", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Principles of Electrical and Electronics Engineering", "category": "MC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Solid Mechanics for Technologists", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Chemical Analysis Laboratory", "category": "MC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity 2", "category": "VAC", "credits": 1, "ltp": "0-0-2", "countsInCgpa": false }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-civil",
+      "name": "B.Tech. Civil Engineering",
+      "shortName": "Civil",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Algebra and Calculus for Engineers", "category": "MD", "credits": 3, "ltp": "2-1-0", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Chemistry", "category": "MD", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Communicative English", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Graphics", "category": "MC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Mechanics for Civil Engineering", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Professional Ethics and Human Values", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Programming in Python for Data Science", "category": "VAC", "credits": 2, "ltp": "1-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Sustainability Practices Laboratory", "category": "SEC", "credits": 2, "ltp": "0-0-4", "countsInCgpa": true }
+          ]
+        },
+        "2": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "5 courses (16 credits) confirmed; remaining 5 credits to be added from R2026 PDF.",
+          "courses": [
+            { "code": null, "name": "Calculus of Vectors, Complex Functions and Laplace Transforms", "category": "MC", "credits": 3, "ltp": "3-0-0", "countsInCgpa": true },
+            { "code": null, "name": "English for Engineers", "category": "AEC", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "ltp": "2-0-2", "countsInCgpa": true },
+            { "code": null, "name": "Environmental Engineering", "category": "VAC", "credits": 2, "ltp": "2-0-0", "countsInCgpa": true },
+            { "code": null, "name": "Civil Engineering Fundamentals and Practices", "category": "MC", "credits": 5, "ltp": "3-0-4", "countsInCgpa": true }
+          ]
+        }
+      }
+    },
+    {
+      "id": "btech-mech",
+      "name": "B.Tech. Mechanical Engineering",
+      "shortName": "Mechanical",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "categoryBreakdown": { "MC": 6, "MD": 3, "AEC": 2, "SEC": 4, "VAC": 2, "Other": 4 },
+          "courses": []
+        },
+        "2": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "categoryBreakdown": { "MC": 11, "MS": 3, "MD": 3, "AEC": 2, "SEC": 2, "VAC": 2 },
+          "courses": []
+        }
+      }
+    },
+    {
+      "id": "btech-ece",
+      "name": "B.Tech. Electronics and Communication Engineering",
+      "shortName": "ECE",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "estimated",
+      "semesters": {
+        "1": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "Typical R2026 Sem 1 range is 21-22 credits. Confirmed MD courses listed below; allow custom course entry for remaining credits.",
+          "courses": [
+            { "code": null, "name": "Algebra and Calculus", "category": "MD", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics", "category": "MD", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Engineering Physics Laboratory", "category": "MD", "credits": 2, "countsInCgpa": true }
+          ]
+        },
+        "2": {
+          "totalCredits": 22,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "Typical R2026 Sem 2 range is 21-23 credits; full course table not publicly indexed.",
+          "courses": []
+        }
+      }
+    },
+    {
+      "id": "btech-eee",
+      "name": "B.Tech. Electrical and Electronics Engineering",
+      "shortName": "EEE",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "estimated",
+      "semesters": {
+        "1": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "Typical R2026 Sem 1 range is 21-22 credits; full R2026 course table not publicly indexed.",
+          "courses": []
+        },
+        "2": {
+          "totalCredits": 21,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "Typical R2026 Sem 2 range is 20-22 credits; full R2026 course table not publicly indexed.",
+          "courses": []
+        }
+      }
+    },
+    {
+      "id": "btech-bme",
+      "name": "B.Tech. Biomedical Engineering",
+      "shortName": "Biomedical",
+      "school": "SSN School of Engineering (SNUC)",
+      "degree": "B.Tech",
+      "durationYears": 4,
+      "regulation": "R2026",
+      "totalDegreeCredits": 160,
+      "dataCompleteness": "estimated",
+      "semesters": {
+        "1": {
+          "totalCredits": 20,
+          "cgpaCredits": 20,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "UG R2026 PDF not publicly indexed on snuchennai.edu.in; allow custom course entry.",
+          "courses": []
+        },
+        "2": {
+          "totalCredits": 20,
+          "cgpaCredits": 20,
+          "nonCgpaCredits": 0,
+          "coursesComplete": false,
+          "notes": "UG R2026 PDF not publicly indexed on snuchennai.edu.in; allow custom course entry.",
+          "courses": []
+        }
+      }
+    },
+    {
+      "id": "bs-econ-ds",
+      "name": "B.Sc. / B.S. (Hons) Economics and Data Science",
+      "shortName": "Economics & DS",
+      "school": "School of Science & Humanities",
+      "degree": "B.S. (Hons)",
+      "durationYears": 4,
+      "regulation": "SNUC UG",
+      "totalDegreeCredits": null,
+      "dataCompleteness": "partial",
+      "semesters": {
+        "1": {
+          "totalCredits": 22,
+          "cgpaCredits": 21,
+          "nonCgpaCredits": 1,
+          "coursesComplete": false,
+          "categoryBreakdown": { "Major Core": 16, "AECC": 4, "SEC": 1, "EAA": 1 },
+          "courses": [
+            { "code": null, "name": "Microeconomics I", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Macroeconomics I", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Mathematics I", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Statistics I", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Ability Enhancement Compulsory Course (AECC)", "category": "AECC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Skill Enhancement Course (SEC)", "category": "SEC", "credits": 1, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": false,
+          "categoryBreakdown": { "Major Core": 16, "AECC": 3, "SEC": 3, "EAA": 1 },
+          "courses": [
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bcom",
+      "name": "B.Com / B.Com (Hons) / B.Com (PA)",
+      "shortName": "B.Com",
+      "school": "School of Commerce and Management",
+      "degree": "B.Com",
+      "durationYears": 3,
+      "regulation": "SNUC UG (2026-29)",
+      "totalDegreeCredits": 145,
+      "dataCompleteness": "partial",
+      "notes": "Standard 3-year intake for 2026 admission is Batch 2029 (included for completeness if website supports all SNUC UG schools).",
+      "semesters": {
+        "1": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Financial Accounting - I", "category": "CC", "credits": 5, "countsInCgpa": true },
+            { "code": null, "name": "Commercial Law / Business Law", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Business Mathematics", "category": "CC", "credits": 5, "countsInCgpa": true },
+            { "code": null, "name": "Microeconomics", "category": "GEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Business Communication", "category": "AEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Spreadsheet Basics", "category": "SEC", "credits": 2, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        },
+        "2": {
+          "totalCredits": 23,
+          "cgpaCredits": 22,
+          "nonCgpaCredits": 1,
+          "coursesComplete": true,
+          "courses": [
+            { "code": null, "name": "Financial Accounting - II", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Cost Accounting", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Probability and Statistics", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Macroeconomics", "category": "GEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Company Law", "category": "CC", "credits": 4, "countsInCgpa": true },
+            { "code": null, "name": "Computer Applications in Business / Spreadsheet Intermediate", "category": "AEC", "credits": 3, "countsInCgpa": true },
+            { "code": null, "name": "Extra Academic Activity (EAA)", "category": "EAA", "credits": 1, "countsInCgpa": false }
+          ]
+        }
+      }
+    }
+  ]
+}
