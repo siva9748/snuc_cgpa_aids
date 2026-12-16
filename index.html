@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNUC B.Tech AI & DS (R2025) — SGPA & CGPA Calculator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .btn.danger {
+      color: #fca5a5;
+    }
+
+    .btn.danger:hover {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .status-ok { color: var(--green); }
+    .status-warn { color: var(--amber); }
+    .status-bad { color: var(--red); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Chart Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chart-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .chart-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 22px;
+      background: #0f172a;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 7px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .threshold-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .threshold-line.t91 { left: 91%; background: rgba(168, 85, 247, 0.8); }
+    .threshold-line.t81 { left: 81%; background: rgba(34, 197, 94, 0.75); }
+    .threshold-line.t71 { left: 71%; background: rgba(56, 189, 248, 0.65); }
+
+    .chart-score {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subject Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .course-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .course-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grade-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .g-O  { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .g-Ap { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .g-A  { background: var(--accent-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .g-Bp { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .g-B  { background: rgba(249, 115, 22, 0.16); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.4); }
+    .g-P  { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .g-RA { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input[type="number"] {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .slider-block {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .targets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+    }
+
+    .target-chip {
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .target-chip strong {
+      color: var(--text);
+    }
+
+    .target-chip.impossible strong {
+      color: var(--red);
+    }
+
+    /* Combined Summary Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>SNUC B.Tech AI & DS (R2025) — SGPA & CGPA Calculator</h1>
+        <p>10-Point Absolute Scale • O (91+) • A+ (81+) • A (71+) • B+ (61+) • B (51+) • P (41+) • Min 40/100 in ESE</p>
+      </div>
+      <div class="top-controls">
+        <button class="btn" id="clearBtn" title="Set all marks to 0">Clear All</button>
+        <button class="btn danger" id="resetBtn" title="Reset all marks to neutral defaults">Reset Defaults</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="sem1">Semester I (21 CGPA Cr)</button>
+      <button class="tab-btn" data-tab="sem2">Semester II (23 CGPA Cr)</button>
+      <button class="tab-btn" data-tab="combined">1st Year CGPA (44 Cr)</button>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- Toolbar (shown on Sem 1 & Sem 2) -->
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Theory + Lab Split:</span>
+        <button class="btn active" id="mode6040">R2025 60:40</button>
+        <button class="btn" id="mode5050">50:50 Theory</button>
+      </div>
+      <div class="toolbar-group" id="presetGroup">
+        <span class="toolbar-label">Quick Fill:</span>
+        <button class="btn" data-preset="allA">All A (8.00)</button>
+        <button class="btn" data-preset="allAp">All A+ (9.00)</button>
+        <button class="btn" data-preset="allO">All O (10.00)</button>
+      </div>
+    </div>
+
+    <!-- Chart Panel -->
+    <div class="panel" id="chartPanel">
+      <div class="panel-title">
+        <span id="chartTitle">Projected Final Marks (out of 100)</span>
+        <div class="legend">
+          <span><i class="dot" style="background:#38bdf8"></i> 71 (A)</span>
+          <span><i class="dot" style="background:#22c55e"></i> 81 (A+)</span>
+          <span><i class="dot" style="background:#a855f7"></i> 91 (O)</span>
+        </div>
+      </div>
+      <div class="chart-rows" id="chartRows"></div>
+    </div>
+
+    <!-- Course Cards -->
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <!-- Combined 1st Year Summary -->
+    <div class="panel hidden" id="combinedPanel">
+      <div class="panel-title">1st Year Combined Breakdown (44 CGPA Credits • EAA Excluded)</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Semester</th>
+              <th>Course</th>
+              <th class="num">Credits</th>
+              <th class="num">Total / 100</th>
+              <th class="num">Grade</th>
+              <th class="num">GP</th>
+              <th class="num">Credit Points</th>
+            </tr>
+          </thead>
+          <tbody id="combinedTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="note">
+      All changes auto-save in your browser (localStorage). Extra Academic Activities (EAA 1 & 2) are excluded from SNUC SGPA/CGPA calculations.
+    </p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "snuc_aids_r2025_calc_v2";
+
+    const DEFAULT_STATE = {
+      activeTab: "sem1",
+      labMode: "6040", // "6040" or "5050"
+      sem1: [
+        { id: "eng",   name: "Communicative English",                  credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "math1", name: "Mathematics I",                          credits: 4, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "cprog", name: "Programming in C + Lab",                 credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
+        { id: "dd",    name: "Digital Design + Lab",                   credits: 3, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
+        { id: "ds",    name: "Foundations of Data Science + Lab",      credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
+        { id: "coa",   name: "Computer Organization & Architecture",   credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 }
+      ],
+      sem2: [
+        { id: "tw",     name: "Technical Writing",          credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "math2",  name: "Mathematics II",             credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "dsa",    name: "Data Structures + Lab",      credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
+        { id: "phy",    name: "Engineering Physics",        credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "oop",    name: "OOP in C++ + Lab",           credits: 3, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
+        { id: "dm",     name: "Discrete Mathematics",       credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
+        { id: "phylab", name: "Engineering Physics Lab",    credits: 2, type: "pure_lab",   labCia: 52, labEse: 34 },
+        { id: "viz",    name: "Tools for Data Visualization", credits: 2, type: "pure_lab", labCia: 52, labEse: 34 }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed.sem1 || !parsed.sem2) return structuredClone(DEFAULT_STATE);
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function clamp(val, min, max) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function calcCourse(c, labMode) {
+      let total = 0;
+      let internalLabel = "";
+      let eseFail = false;
+
+      if (c.type === "pure_lab") {
+        total = c.labCia + c.labEse;
+        internalLabel = `Lab CIA: ${c.labCia}/60 • Lab ESE: ${c.labEse}/40`;
+        eseFail = c.labEse < 16; // 40% of 40
+      } else if (c.type === "theory_lab" && labMode === "6040") {
+        const avgCia = (c.cia1 + c.cia2) / 2;
+        const thInt = (avgCia / 20) * 10 + (c.mid / 50) * 20;
+        total = thInt + c.lab + (c.ese / 100) * 30;
+        internalLabel = `Theory Int: ${thInt.toFixed(1)}/30 • Lab: ${c.lab}/40`;
+        eseFail = c.ese < 40;
+      } else {
+        const avgCia = (c.cia1 + c.cia2) / 2;
+        const internal = avgCia + (c.mid / 50) * 30;
+        total = internal + (c.ese / 100) * 50;
+        internalLabel = `Internal: ${internal.toFixed(1)}/50`;
+        eseFail = c.ese < 40;
+      }
+
+      const rounded = Math.round(total * 10) / 10;
+      let grade = "RA", gp = 0, cls = "g-RA", color = "#ef4444";
+
+      if (!eseFail) {
+        if (rounded >= 91)      { grade = "O";  gp = 10; cls = "g-O";  color = "#a855f7"; }
+        else if (rounded >= 81) { grade = "A+"; gp = 9;  cls = "g-Ap"; color = "#22c55e"; }
+        else if (rounded >= 71) { grade = "A";  gp = 8;  cls = "g-A";  color = "#38bdf8"; }
+        else if (rounded >= 61) { grade = "B+"; gp = 7;  cls = "g-Bp"; color = "#f59e0b"; }
+        else if (rounded >= 51) { grade = "B";  gp = 6;  cls = "g-B";  color = "#f97316"; }
+        else if (rounded >= 41) { grade = "P";  gp = 5;  cls = "g-P";  color = "#94a3b8"; }
+      }
+
+      // Required ESE for A (71), A+ (81), O (91)
+      const targets = {};
+      if (c.type !== "pure_lab") {
+        const is6040 = c.type === "theory_lab" && labMode === "6040";
+        const avgCia = (c.cia1 + c.cia2) / 2;
+        const secured = is6040
+          ? (avgCia / 20) * 10 + (c.mid / 50) * 20 + c.lab
+          : avgCia + (c.mid / 50) * 30;
+        const weight = is6040 ? 0.30 : 0.50;
+
+        for (const [label, thresh] of [["A", 71], ["A+", 81], ["O", 91]]) {
+          const req = (thresh - secured) / weight;
+          if (req > 100) targets[label] = { text: "Max < " + thresh, impossible: true };
+          else if (req <= 40) targets[label] = { text: "40*", impossible: false };
+          else targets[label] = { text: Math.ceil(req) + "/100", impossible: false };
+        }
+      }
+
+      return { total: rounded, grade, gp, cls, color, internalLabel, targets, eseFail };
+    }
+
+    function calcSemester(courses) {
+      let totalCredits = 0;
+      let totalPoints = 0;
+      const results = courses.map(c => {
+        const res = calcCourse(c, state.labMode);
+        totalCredits += c.credits;
+        totalPoints += c.credits * res.gp;
+        return { course: c, res };
+      });
+      const sgpa = totalCredits ? totalPoints / totalCredits : 0;
+      const targetPoints = totalCredits * 9;
+      return { results, totalCredits, totalPoints, sgpa, targetPoints, diff: totalPoints - targetPoints };
+    }
+
+    function renderKPIs(sem1Stats, sem2Stats) {
+      const kpiGrid = document.getElementById("kpiGrid");
+      const combCredits = sem1Stats.totalCredits + sem2Stats.totalCredits;
+      const combPoints = sem1Stats.totalPoints + sem2Stats.totalPoints;
+      const combCgpa = combPoints / combCredits;
+      const combDiff = combPoints - combCredits * 9;
+
+      let activeStats = state.activeTab === "sem1" ? sem1Stats : state.activeTab === "sem2" ? sem2Stats : null;
+
+      if (activeStats) {
+        const semLabel = state.activeTab === "sem1" ? "Semester I SGPA" : "Semester II SGPA";
+        const statusCls = activeStats.sgpa >= 9.0 ? "status-ok" : activeStats.sgpa >= 8.5 ? "status-warn" : "status-bad";
+        const diffSign = activeStats.diff >= 0 ? "+" : "";
+        kpiGrid.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">${semLabel}</div>
+            <div class="kpi-value ${statusCls}">${activeStats.sgpa.toFixed(2)}</div>
+            <div class="kpi-sub">${activeStats.sgpa >= 9.0 ? "On track for 9.0+ target" : "Below 9.0 target"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Credit Points</div>
+            <div class="kpi-value">${activeStats.totalPoints} <span style="font-size:1rem;color:var(--muted)">/ ${activeStats.targetPoints}</span></div>
+            <div class="kpi-sub">9.0 target requires ${activeStats.targetPoints} pts (${activeStats.totalCredits} cr)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Point Buffer vs 9.0</div>
+            <div class="kpi-value ${activeStats.diff >= 0 ? 'status-ok' : 'status-bad'}">${diffSign}${activeStats.diff}</div>
+            <div class="kpi-sub">${activeStats.diff >= 0 ? "Surplus credit-points" : "Points needed to hit 9.00"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">1st Year CGPA (Live)</div>
+            <div class="kpi-value ${combCgpa >= 9.0 ? 'status-ok' : 'status-warn'}">${combCgpa.toFixed(2)}</div>
+            <div class="kpi-sub">${combPoints} / ${combCredits * 9} pts across 44 cr</div>
+          </div>
+        `;
+      } else {
+        const diffSign = combDiff >= 0 ? "+" : "";
+        kpiGrid.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">1st Year Combined CGPA</div>
+            <div class="kpi-value ${combCgpa >= 9.0 ? 'status-ok' : 'status-warn'}">${combCgpa.toFixed(2)}</div>
+            <div class="kpi-sub">${combCgpa >= 9.0 ? "Meets 9.00 CGPA goal" : "Below 9.00 CGPA goal"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Semester I SGPA</div>
+            <div class="kpi-value">${sem1Stats.sgpa.toFixed(2)}</div>
+            <div class="kpi-sub">${sem1Stats.totalPoints} / ${sem1Stats.targetPoints} pts (21 cr)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Semester II SGPA</div>
+            <div class="kpi-value">${sem2Stats.sgpa.toFixed(2)}</div>
+            <div class="kpi-sub">${sem2Stats.totalPoints} / ${sem2Stats.targetPoints} pts (23 cr)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Buffer vs 9.0</div>
+            <div class="kpi-value ${combDiff >= 0 ? 'status-ok' : 'status-bad'}">${diffSign}${combDiff}</div>
+            <div class="kpi-sub">${combPoints} / 396 credit-points</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderChart(stats) {
+      const chartRows = document.getElementById("chartRows");
+      chartRows.innerHTML = stats.results.map(({ course, res }) => `
+        <div class="chart-row">
+          <div class="chart-label" title="${course.name}">${course.name} (${course.credits} cr)</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.min(100, Math.max(0, res.total))}%; background:${res.color};"></div>
+            <div class="threshold-line t71" title="A (71)"></div>
+            <div class="threshold-line t81" title="A+ (81)"></div>
+            <div class="threshold-line t91" title="O (91)"></div>
+          </div>
+          <div class="chart-score">${res.total.toFixed(1)} <span style="color:${res.color}">${res.grade}</span></div>
+        </div>
+      `).join("");
+    }
+
+    function renderCards(semKey, stats) {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = stats.results.map(({ course, res }, idx) => {
+        const typeTag = course.type === "pure_lab"
+          ? "Pure Lab (60 CIA + 40 ESE)"
+          : course.type === "theory_lab"
+            ? (state.labMode === "6040" ? "Theory + Lab (60:40)" : "Theory + Lab (50:50)")
+            : "Pure Theory (50:50)";
+
+        if (course.type === "pure_lab") {
+          return `
+            <div class="course-card">
+              <div class="course-header">
+                <div>
+                  <div class="course-name">${course.name}</div>
+                  <div class="course-meta">${course.credits} Credits • ${typeTag}</div>
+                </div>
+                <span class="grade-pill ${res.cls}">${res.grade} (${res.gp}) • ${res.total.toFixed(1)}</span>
+              </div>
+              <div class="inputs-row">
+                <div class="field">
+                  <label>Lab CIA (0–60)</label>
+                  <input type="number" min="0" max="60" step="0.5" value="${course.labCia}"
+                    data-sem="${semKey}" data-idx="${idx}" data-field="labCia" />
+                </div>
+                <div class="field">
+                  <label>Lab ESE (0–40)</label>
+                  <input type="number" min="0" max="40" step="0.5" value="${course.labEse}"
+                    data-sem="${semKey}" data-idx="${idx}" data-field="labEse" />
+                </div>
+              </div>
+              <div class="slider-block">
+                <div class="slider-top">
+                  <span>Lab End-Sem Score</span>
+                  <span>${course.labEse} / 40</span>
+                </div>
+                <input type="range" min="0" max="40" step="1" value="${course.labEse}"
+                  data-sem="${semKey}" data-idx="${idx}" data-field="labEse" />
+              </div>
+            </div>
+          `;
+        }
+
+        const showLab = course.type === "theory_lab" && state.labMode === "6040";
+        return `
+          <div class="course-card">
+            <div class="course-header">
+              <div>
+                <div class="course-name">${course.name}</div>
+                <div class="course-meta">${course.credits} Credits • ${typeTag} • ${res.internalLabel}</div>
+              </div>
+              <span class="grade-pill ${res.cls}">${res.grade} (${res.gp}) • ${res.total.toFixed(1)}</span>
+            </div>
+
+            <div class="inputs-row">
+              <div class="field">
+                <label>CIA 1 (/20)</label>
+                <input type="number" min="0" max="20" step="0.5" value="${course.cia1}"
+                  data-sem="${semKey}" data-idx="${idx}" data-field="cia1" />
+              </div>
+              <div class="field">
+                <label>CIA 2 (/20)</label>
+                <input type="number" min="0" max="20" step="0.5" value="${course.cia2}"
+                  data-sem="${semKey}" data-idx="${idx}" data-field="cia2" />
+              </div>
+              <div class="field">
+                <label>Mid-Sem (/50)</label>
+                <input type="number" min="0" max="50" step="0.5" value="${course.mid}"
+                  data-sem="${semKey}" data-idx="${idx}" data-field="mid" />
+              </div>
+              ${showLab ? `
+              <div class="field">
+                <label>Lab (/40)</label>
+                <input type="number" min="0" max="40" step="0.5" value="${course.lab}"
+                  data-sem="${semKey}" data-idx="${idx}" data-field="lab" />
+              </div>` : ""}
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <span>End-Sem Exam (ESE)</span>
+                <span style="color:${course.ese < 40 ? 'var(--red)' : 'var(--accent)'}">${course.ese} / 100 ${course.ese < 40 ? '(Fail <40)' : ''}</span>
+              </div>
+              <input type="range" min="0" max="100" step="1" value="${course.ese}"
+                data-sem="${semKey}" data-idx="${idx}" data-field="ese" />
+            </div>
+
+            <div class="targets-row">
+              <span style="color:var(--muted);font-weight:600;">ESE Needed:</span>
+              <span class="target-chip ${res.targets['A'].impossible ? 'impossible' : ''}">A: <strong>${res.targets['A'].text}</strong></span>
+              <span class="target-chip ${res.targets['A+'].impossible ? 'impossible' : ''}">A+: <strong>${res.targets['A+'].text}</strong></span>
+              <span class="target-chip ${res.targets['O'].impossible ? 'impossible' : ''}">O: <strong>${res.targets['O'].text}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCombined(sem1Stats, sem2Stats) {
+      const tbody = document.getElementById("combinedTableBody");
+      const rows = [
+        ...sem1Stats.results.map(r => ({ sem: "Sem I", ...r })),
+        ...sem2Stats.results.map(r => ({ sem: "Sem II", ...r }))
+      ];
+      tbody.innerHTML = rows.map(({ sem, course, res }) => `
+        <tr>
+          <td>${sem}</td>
+          <td>${course.name}</td>
+          <td class="num">${course.credits}</td>
+          <td class="num">${res.total.toFixed(1)}</td>
+          <td class="num"><span class="grade-pill ${res.cls}">${res.grade}</span></td>
+          <td class="num">${res.gp}</td>
+          <td class="num"><strong>${course.credits * res.gp}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function render() {
+      const sem1Stats = calcSemester(state.sem1);
+      const sem2Stats = calcSemester(state.sem2);
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      document.getElementById("mode6040").classList.toggle("active", state.labMode === "6040");
+      document.getElementById("mode5050").classList.toggle("active", state.labMode === "5050");
+
+      renderKPIs(sem1Stats, sem2Stats);
+
+      const toolbar = document.getElementById("toolbar");
+      const chartPanel = document.getElementById("chartPanel");
+      const cardsGrid = document.getElementById("cardsGrid");
+      const combinedPanel = document.getElementById("combinedPanel");
+
+      if (state.activeTab === "combined") {
+        toolbar.classList.add("hidden");
+        chartPanel.classList.add("hidden");
+        cardsGrid.classList.add("hidden");
+        combinedPanel.classList.remove("hidden");
+        renderCombined(sem1Stats, sem2Stats);
+      } else {
+        toolbar.classList.remove("hidden");
+        chartPanel.classList.remove("hidden");
+        cardsGrid.classList.remove("hidden");
+        combinedPanel.classList.add("hidden");
+
+        const activeStats = state.activeTab === "sem1" ? sem1Stats : sem2Stats;
+        document.getElementById("chartTitle").textContent =
+          (state.activeTab === "sem1" ? "Semester I" : "Semester II") + " — Projected Final Marks (out of 100)";
+        renderChart(activeStats);
+        renderCards(state.activeTab, activeStats);
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("mode6040").addEventListener("click", () => {
+      state.labMode = "6040";
+      saveState();
+      render();
+    });
+
+    document.getElementById("mode5050").addEventListener("click", () => {
+      state.labMode = "5050";
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      render();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      const targetSems = state.activeTab === "combined" ? ["sem1", "sem2"] : [state.activeTab];
+      targetSems.forEach(sem => {
+        state[sem].forEach(c => {
+          if (c.type === "pure_lab") {
+            c.labCia = 0; c.labEse = 0;
+          } else {
+            c.cia1 = 0; c.cia2 = 0; c.mid = 0; c.lab = 0; c.ese = 0;
+          }
+        });
+      });
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        const semKey = state.activeTab === "sem2" ? "sem2" : "sem1";
+        const presets = {
+          allA:  { cia: 15, mid: 38, lab: 32, ese: 70, labCia: 46, labEse: 30 },
+          allAp: { cia: 17, mid: 42, lab: 36, ese: 80, labCia: 52, labEse: 34 },
+          allO:  { cia: 19, mid: 47, lab: 39, ese: 92, labCia: 56, labEse: 38 }
+        }[p];
+        if (!presets) return;
+        state[semKey].forEach(c => {
+          if (c.type === "pure_lab") {
+            c.labCia = presets.labCia;
+            c.labEse = presets.labEse;
+          } else {
+            c.cia1 = presets.cia;
+            c.cia2 = presets.cia;
+            c.mid = presets.mid;
+            c.lab = c.type === "theory_lab" ? presets.lab : 0;
+            c.ese = presets.ese;
+          }
+        });
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("cardsGrid").addEventListener("input", (e) => {
+      const el = e.target;
+      const sem = el.dataset.sem;
+      const idx = Number(el.dataset.idx);
+      const field = el.dataset.field;
+      if (!sem || Number.isNaN(idx) || !field) return;
+
+      const limits = { cia1: [0, 20], cia2: [0, 20], mid: [0, 50], lab: [0, 40], ese: [0, 100], labCia: [0, 60], labEse: [0, 40] };
+      const [min, max] = limits[field] || [0, 100];
+      state[sem][idx][field] = clamp(el.value, min, max);
+      saveState();
+
+      const sem1Stats = calcSemester(state.sem1);
+      const sem2Stats = calcSemester(state.sem2);
+      renderKPIs(sem1Stats, sem2Stats);
+      renderChart(state.activeTab === "sem1" ? sem1Stats : sem2Stats);
+
+      if (el.type === "range") {
+        renderCards(sem, state.activeTab === "sem1" ? sem1Stats : sem2Stats);
+        const newSlider = document.querySelector(`input[type="range"][data-sem="${sem}"][data-idx="${idx}"][data-field="${field}"]`);
+        if (newSlider) newSlider.focus();
+      } else {
+        const card = el.closest(".course-card");
+        const activeStats = state.activeTab === "sem1" ? sem1Stats : sem2Stats;
+        const { course, res } = activeStats.results[idx];
+        const pill = card.querySelector(".grade-pill");
+        if (pill) {
+          pill.className = "grade-pill " + res.cls;
+          pill.textContent = `${res.grade} (${res.gp}) • ${res.total.toFixed(1)}`;
+        }
+        const meta = card.querySelector(".course-meta");
+        if (meta && course.type !== "pure_lab") {
+          const typeTag = course.type === "theory_lab"
+            ? (state.labMode === "6040" ? "Theory + Lab (60:40)" : "Theory + Lab (50:50)")
+            : "Pure Theory (50:50)";
+          meta.textContent = `${course.credits} Credits • ${typeTag} • ${res.internalLabel}`;
+        }
+        const targetsRow = card.querySelector(".targets-row");
+        if (targetsRow && course.type !== "pure_lab") {
+          targetsRow.innerHTML = `
+            <span style="color:var(--muted);font-weight:600;">ESE Needed:</span>
+            <span class="target-chip ${res.targets['A'].impossible ? 'impossible' : ''}">A: <strong>${res.targets['A'].text}</strong></span>
+            <span class="target-chip ${res.targets['A+'].impossible ? 'impossible' : ''}">A+: <strong>${res.targets['A+'].text}</strong></span>
+            <span class="target-chip ${res.targets['O'].impossible ? 'impossible' : ''}">O: <strong>${res.targets['O'].text}</strong></span>
+          `;
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
