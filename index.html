@@ -117,10 +117,36 @@
       white-space: nowrap;
     }
 
+    .unofficial-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(233, 168, 59, 0.1);
+      border: 1px solid rgba(233, 168, 59, 0.25);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--amber-text);
+      white-space: nowrap;
+    }
+
     .title-group p {
       font-size: 0.85rem;
       color: var(--muted);
       margin-top: 4px;
+    }
+
+    .header-disclaimer {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(233, 168, 59, 0.08);
+      border: 1px solid rgba(233, 168, 59, 0.22);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      line-height: 1.4;
     }
 
     .top-controls {
@@ -1034,9 +1060,11 @@
       <div class="title-group">
         <div class="title-row">
           <h1>SNUC B.Tech AI &amp; DS (R2025) — SGPA &amp; CGPA Calculator</h1>
+          <span class="unofficial-badge">Unofficial</span>
           <span class="author-badge">by Sivasujay</span>
         </div>
         <p>10-Point Absolute Scale • O (91+) • A+ (81+) • A (71+) • B+ (61+) • B (51+) • P (41+) • Min 40/100 in ESE</p>
+        <p class="header-disclaimer">Student-built estimate based on shared course info (best to my knowledge) — check with faculty for official grades calculation.</p>
       </div>
       <div class="top-controls">
         <button class="btn" id="clearBtn" type="button" title="Set marks on this tab to 0">Clear All</button>
