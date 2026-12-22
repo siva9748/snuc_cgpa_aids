@@ -68,6 +68,15 @@
 
     .container { max-width: 1120px; margin: 0 auto; }
 
+    .last-updated {
+      font-size: 0.7rem;
+      color: var(--muted);
+      opacity: 0.52;
+      text-align: right;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
     button { font: inherit; }
 
     :focus-visible {
@@ -82,8 +91,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -138,18 +147,18 @@
     }
 
     .header-disclaimer {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
-      margin-top: 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(235, 77, 92, 0.16);
-      border: 1px solid rgba(235, 77, 92, 0.45);
-      font-size: 0.78rem;
+      gap: 9px;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(235, 77, 92, 0.14);
+      border: 1px solid rgba(235, 77, 92, 0.4);
+      font-size: 0.79rem;
       font-weight: 500;
       color: #fca5ae;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .header-disclaimer .warn-icon {
@@ -1066,6 +1075,7 @@
 </head>
 <body>
   <div class="container">
+    <div class="last-updated">Last updated: 22 Dec 2026, 10:07 PM</div>
     <header>
       <div class="title-group">
         <div class="title-row">
@@ -1074,13 +1084,14 @@
           <span class="author-badge">by Sivasujay</span>
         </div>
         <p>10-Point Absolute Scale • O (91+) • A+ (81+) • A (71+) • B+ (61+) • B (51+) • P (41+) • Min 40/100 in ESE</p>
-        <p class="header-disclaimer"><span class="warn-icon" aria-hidden="true">⚠</span><span>Estimate only — based on incomplete student-shared info (to the best of my knowledge), so calculations aren't guaranteed. Check with faculty for official grade calculation.</span></p>
       </div>
       <div class="top-controls">
         <button class="btn" id="clearBtn" type="button" title="Set marks on this tab to 0">Clear All</button>
         <button class="btn danger" id="resetBtn" type="button" title="Reset all marks to defaults">Reset Defaults</button>
       </div>
     </header>
+
+    <p class="header-disclaimer"><span class="warn-icon" aria-hidden="true">⚠</span><span>Estimate only — based on incomplete student-shared info (to the best of my knowledge), so calculations aren't guaranteed. Check with faculty for official grade calculation.</span></p>
 
     <div class="tabs-wrap" id="tabsWrap">
       <div class="tabs" role="tablist" aria-label="Semester">
@@ -1145,7 +1156,6 @@
         <li><strong>Pure Theory:</strong> 20% CIA + 30% Mid-Sem + 50% ESE</li>
         <li><strong>Theory + Lab (60:40):</strong> 10% CIA + 20% Mid-Sem + 30% ESE + 40% Lab</li>
         <li><strong>Programming in C + Lab:</strong> 10% CIA + 30% Mid-Sem + 20% ESE + 40% Lab</li>
-        <li><strong>Foundations of Data Science + Lab:</strong> 60% Theory (6 Att + 24 CIA + 12 Mid-Sem + 18 ESE) + 40% Lab</li>
         <li><strong>Pure Lab:</strong> 60% Lab CIA + 40% Lab ESE (min 16/40 in ESE)</li>
         <li><strong>Rounding &amp; Rules:</strong> Totals round to the nearest integer; min 40% in ESE to pass; leave CIA 2 blank (<em>1 CIA</em>) for single-CIA courses.</li>
       </ul>
@@ -1237,15 +1247,6 @@
         total = c.labCia + c.labEse;
         internalLabel = `Lab CIA ${fmt(c.labCia)}/60 • Lab ESE ${fmt(c.labEse)}/40`;
         eseFail = c.labEse < 16;
-      } else if (c.id === "ds") {
-        // Foundations of Data Science: 60% Theory (10% Att [full] + 20% CIA1 + 20% CIA2 + 20% Mid + 30% ESE) + 40% Lab
-        const avgCia = getAvgCia(c);
-        const att = 6; // 10% of 60 (full marks)
-        const thInt = att + (avgCia / 20) * 24 + (c.mid / 50) * 12; // out of 42
-        total = thInt + c.lab + (c.ese / 100) * 18;
-        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
-        internalLabel = `Theory Int ${thInt.toFixed(1)}/42 (incl. 6/6 Att${ciaNote}) • Lab ${fmt(c.lab)}/40`;
-        eseFail = c.ese < 40;
       } else if (c.id === "cprog") {
         // Programming in C + Lab: 10% CIA + 30% Mid-Sem + 20% ESE + 40% Lab
         const avgCia = getAvgCia(c);
@@ -1288,10 +1289,7 @@
       if (c.type !== "pure_lab") {
         const avgCia = getAvgCia(c);
         let secured, weight;
-        if (c.id === "ds") {
-          secured = 6 + (avgCia / 20) * 24 + (c.mid / 50) * 12 + c.lab;
-          weight = 0.18; // 30% of 60
-        } else if (c.id === "cprog") {
+        if (c.id === "cprog") {
           secured = (avgCia / 20) * 10 + (c.mid / 50) * 30 + c.lab;
           weight = 0.20;
         } else if (c.type === "theory_lab") {
