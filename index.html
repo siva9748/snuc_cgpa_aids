@@ -1130,6 +1130,15 @@
         total = c.labCia + c.labEse;
         internalLabel = `Lab CIA ${fmt(c.labCia)}/60 • Lab ESE ${fmt(c.labEse)}/40`;
         eseFail = c.labEse < 16;
+      } else if (c.id === "ds") {
+        // Foundations of Data Science: 60% Theory (10% Att [full] + 20% CIA1 + 20% CIA2 + 20% Mid + 30% ESE) + 40% Lab
+        const avgCia = getAvgCia(c);
+        const att = 6; // 10% of 60 (full marks)
+        const thInt = att + (avgCia / 20) * 24 + (c.mid / 50) * 12; // out of 42
+        total = thInt + c.lab + (c.ese / 100) * 18;
+        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
+        internalLabel = `Theory Int ${thInt.toFixed(1)}/42 (incl. 6/6 Att${ciaNote}) • Lab ${fmt(c.lab)}/40`;
+        eseFail = c.ese < 40;
       } else if (c.type === "theory_lab") {
         const avgCia = getAvgCia(c);
         const thInt = (avgCia / 20) * 10 + (c.mid / 50) * 20;
@@ -1162,12 +1171,18 @@
       // Required ESE for A (71), A+ (81), O (91) — accounts for SNUC whole-integer rounding (thresh - 0.5)
       const targets = {};
       if (c.type !== "pure_lab") {
-        const is6040 = c.type === "theory_lab";
         const avgCia = getAvgCia(c);
-        const secured = is6040
-          ? (avgCia / 20) * 10 + (c.mid / 50) * 20 + c.lab
-          : avgCia + (c.mid / 50) * 30;
-        const weight = is6040 ? 0.30 : 0.50;
+        let secured, weight;
+        if (c.id === "ds") {
+          secured = 6 + (avgCia / 20) * 24 + (c.mid / 50) * 12 + c.lab;
+          weight = 0.18; // 30% of 60
+        } else if (c.type === "theory_lab") {
+          secured = (avgCia / 20) * 10 + (c.mid / 50) * 20 + c.lab;
+          weight = 0.30;
+        } else {
+          secured = avgCia + (c.mid / 50) * 30;
+          weight = 0.50;
+        }
 
         for (const [label, thresh] of [["A", 71], ["A+", 81], ["O", 91]]) {
           const req = Math.max(40, Math.ceil((thresh - 0.5 - secured) / weight - 1e-9));
