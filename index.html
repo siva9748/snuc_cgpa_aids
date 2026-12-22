@@ -138,15 +138,25 @@
     }
 
     .header-disclaimer {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       margin-top: 8px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 8px;
-      background: rgba(233, 168, 59, 0.08);
-      border: 1px solid rgba(233, 168, 59, 0.22);
+      background: rgba(235, 77, 92, 0.16);
+      border: 1px solid rgba(235, 77, 92, 0.45);
       font-size: 0.78rem;
-      color: var(--text-soft);
+      font-weight: 500;
+      color: #fca5ae;
       line-height: 1.4;
+    }
+
+    .header-disclaimer .warn-icon {
+      flex-shrink: 0;
+      font-size: 0.88rem;
+      color: #f87171;
+      line-height: 1;
     }
 
     .top-controls {
@@ -1064,7 +1074,7 @@
           <span class="author-badge">by Sivasujay</span>
         </div>
         <p>10-Point Absolute Scale • O (91+) • A+ (81+) • A (71+) • B+ (61+) • B (51+) • P (41+) • Min 40/100 in ESE</p>
-        <p class="header-disclaimer">Student-built estimate based on shared course info (To the best of my knowledge) — check with faculty for official grades calculation.</p>
+        <p class="header-disclaimer"><span class="warn-icon" aria-hidden="true">⚠</span><span>Estimate only — based on incomplete student-shared info (to the best of my knowledge), so calculations aren't guaranteed. Check with faculty for official grade calculation.</span></p>
       </div>
       <div class="top-controls">
         <button class="btn" id="clearBtn" type="button" title="Set marks on this tab to 0">Clear All</button>
