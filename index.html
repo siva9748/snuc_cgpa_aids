@@ -1,22 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="kHazhaMWq5hf9huN_WC17Cbv5ZRDzE25P6rM4hh1K64" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141923" />
-  <title>SNUC B.Tech AI &amp; DS (R2025) — SGPA &amp; CGPA Calculator</title>
+  <title>Updating — SNUC B.Tech AI &amp; DS (R2025) Calculator</title>
   <style>
     :root {
       --bg: #141923;
       --bg-inset: #10151e;
       --surface: #1d2432;
       --surface-2: #263042;
-      --surface-3: #2f3b50;
       --border: #323f56;
       --border-strong: #445573;
       --text: #f3f6fb;
-      --text-soft: #d5deec;
       --muted: #9aa7bd;
       --accent: #4ea8de;
       --accent-bright: #74c0f0;
@@ -24,806 +21,225 @@
       --green: #34c77b;
       --green-text: #6ee7a8;
       --green-soft: rgba(52, 199, 123, 0.16);
-      --amber: #e9a83b;
-      --amber-text: #f6c970;
-      --amber-soft: rgba(233, 168, 59, 0.16);
-      --orange: #e5854b;
-      --orange-text: #f3ad7e;
-      --orange-soft: rgba(229, 133, 75, 0.16);
-      --red: #e0636e;
-      --red-text: #f59aa3;
-      --red-soft: rgba(224, 99, 110, 0.16);
       --purple: #a07cf0;
       --purple-text: #c7b0fa;
       --purple-soft: rgba(160, 124, 240, 0.16);
-      --slate: #8c9bb3;
-      --slate-text: #c3cee0;
-      --slate-soft: rgba(140, 155, 179, 0.16);
       --radius: 14px;
-      --tap: 40px;
-      --shadow-card: 0 2px 4px rgba(7, 11, 18, 0.28), 0 8px 22px rgba(7, 11, 18, 0.18);
-    }
-
-    @media (pointer: coarse) {
-      :root { --tap: 44px; }
+      --shadow-card: 0 2px 4px rgba(7, 11, 18, 0.28), 0 12px 32px rgba(7, 11, 18, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(78, 168, 222, 0.13), transparent 70%),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(160, 124, 240, 0.07), transparent 65%);
+        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(78, 168, 222, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(160, 124, 240, 0.08), transparent 65%);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
-      padding: 20px max(16px, env(safe-area-inset-right)) 52px max(16px, env(safe-area-inset-left));
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; }
-
-    button { font: inherit; }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Header */
-    header {
+      min-height: 100dvh;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      padding: 24px max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .title-group { flex: 1 1 420px; min-width: 0; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
 
-    .title-group h1 {
-      font-size: clamp(1.15rem, 1.6vw + 0.75rem, 1.5rem);
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(180deg, rgba(78, 168, 222, 0.06) 0%, var(--surface) 45%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px 28px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Status pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(78, 168, 222, 0.42);
+      color: var(--accent-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 0 0 rgba(116, 192, 240, 0.65);
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    /* Animated icon */
+    .icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .icon-wrap svg {
+      width: 30px;
+      height: 30px;
+      color: var(--accent-bright);
+      animation: spin 4.5s linear infinite;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 2.5vw + 0.7rem, 1.65rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .title-group p {
-      font-size: 0.85rem;
+    .desc {
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-top: 4px;
+      max-width: 38ch;
+      margin: 0 auto 22px;
     }
 
-    .top-controls {
+    /* Progress bar */
+    .progress-track {
+      position: relative;
+      height: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      animation: slide 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Update items */
+    .chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chip i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
     }
 
     .btn {
-      min-height: var(--tap);
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
+      min-height: 42px;
+      padding: 9px 18px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(78, 168, 222, 0.5);
+      font: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
       touch-action: manipulation;
     }
 
     .btn:active { transform: scale(0.97); }
 
     @media (hover: hover) {
-      .btn:hover { border-color: var(--accent); background: var(--surface-2); }
-      .btn.danger:hover { border-color: rgba(224, 99, 110, 0.6); background: var(--red-soft); }
-    }
-
-    .btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-bright);
-      border-color: rgba(78, 168, 222, 0.55);
-    }
-
-    .btn.danger { color: var(--red-text); }
-
-    /* Tabs (sticky) */
-    .tabs-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      margin: 0 -16px 18px;
-      padding: 10px 16px;
-      background: rgba(20, 25, 35, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-
-    .tabs-wrap.stuck { border-bottom-color: var(--border); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-    }
-
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      flex: 0 0 auto;
-      min-height: var(--tap);
-      padding: 8px 16px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-      scroll-snap-align: start;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .tab-btn .tab-sub { color: var(--muted); font-weight: 500; opacity: 0.85; }
-
-    .tab-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(78, 168, 222, 0.55);
-      color: var(--accent-bright);
-    }
-
-    .tab-btn.active .tab-sub { color: var(--accent-bright); opacity: 0.82; }
-
-    /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pillPop {
-      0%   { transform: scale(1); }
-      45%  { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-
-    .anim-in {
-      animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--d, 0ms);
-    }
-
-    .pill-pop {
-      animation: pillPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      min-width: 0;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-
-    @media (hover: hover) {
-      .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    }
-
-    .kpi-card:first-child {
-      border-color: rgba(78, 168, 222, 0.38);
-      background: linear-gradient(180deg, rgba(78, 168, 222, 0.09) 0%, var(--surface) 65%);
-    }
-
-    .kpi-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .kpi-value {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin-top: 4px;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-    }
-
-    .kpi-value small { font-size: 0.95rem; color: var(--muted); font-weight: 700; }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .status-ok { color: var(--green-text); }
-    .status-warn { color: var(--amber-text); }
-    .status-bad { color: var(--red-text); }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .toolbar-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 4px;
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .panel-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-    /* Chart */
-    .chart-rows { display: flex; flex-direction: column; gap: 12px; }
-
-    .chart-row {
-      display: grid;
-      grid-template-columns: minmax(140px, 240px) 1fr 84px;
-      grid-template-areas: "label bar score";
-      align-items: center;
-      gap: 12px;
-    }
-
-    .chart-label {
-      grid-area: label;
-      font-size: 0.84rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .chart-label .cr { color: var(--muted); font-weight: 500; }
-
-    .bar-track {
-      grid-area: bar;
-      position: relative;
-      height: 20px;
-      background: var(--bg-inset);
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0;
-      border-radius: 6px;
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.06));
-      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
-    }
-
-    .threshold-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1.5px;
-      pointer-events: none;
-    }
-
-    .threshold-line.t91 { left: 91%; background: rgba(160, 124, 240, 0.8); }
-    .threshold-line.t81 { left: 81%; background: rgba(52, 199, 123, 0.8); }
-    .threshold-line.t71 { left: 71%; background: rgba(78, 168, 222, 0.75); }
-
-    .chart-score {
-      grid-area: score;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Course cards */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-      gap: 16px;
-    }
-
-    .course-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      min-width: 0;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-
-    @media (hover: hover) {
-      .course-card:hover {
-        border-color: var(--border-strong);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 10px rgba(7, 11, 18, 0.32), 0 12px 26px rgba(7, 11, 18, 0.22);
-      }
-    }
-
-    .course-card.failing { border-color: rgba(224, 99, 110, 0.6); }
-
-    .course-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .course-header > div { min-width: 0; }
-
-    .course-name { font-size: 0.98rem; font-weight: 700; line-height: 1.3; }
-
-    .course-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .grade-pill {
-      flex-shrink: 0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .g-O  { background: var(--purple-soft); color: var(--purple-text); border: 1px solid rgba(160, 124, 240, 0.4); }
-    .g-Ap { background: var(--green-soft);  color: var(--green-text);  border: 1px solid rgba(52, 199, 123, 0.4); }
-    .g-A  { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid rgba(78, 168, 222, 0.42); }
-    .g-Bp { background: var(--amber-soft);  color: var(--amber-text);  border: 1px solid rgba(233, 168, 59, 0.4); }
-    .g-B  { background: var(--orange-soft); color: var(--orange-text); border: 1px solid rgba(229, 133, 75, 0.4); }
-    .g-P  { background: var(--slate-soft);  color: var(--slate-text);  border: 1px solid rgba(140, 155, 179, 0.38); }
-    .g-RA { background: var(--red-soft);    color: var(--red-text);    border: 1px solid rgba(224, 99, 110, 0.45); }
-
-    .inputs-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
-      gap: 8px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-
-    .field label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cia-toggle {
-      background: none;
-      border: none;
-      color: var(--accent-bright);
-      font-size: 0.66rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0 2px;
-      opacity: 0.75;
-      transition: opacity 0.15s ease;
-    }
-
-    .cia-toggle:hover { opacity: 1; }
-
-    input[type="number"]::placeholder {
-      color: var(--muted);
-      opacity: 0.55;
-      font-weight: 500;
-      font-size: 0.78rem;
-    }
-
-    input[type="number"].is-skipped {
-      background: rgba(16, 21, 30, 0.45);
-      border-style: dashed;
-      color: var(--muted);
-    }
-
-    input[type="number"] {
-      width: 100%;
-      min-height: 38px;
-      background: var(--bg-inset);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      -moz-appearance: textfield;
-      appearance: textfield;
-    }
-
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-
-    input[type="number"]:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    input[type="number"].invalid {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px var(--red-soft);
-    }
-
-    .slider-block {
-      background: var(--bg-inset);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px 8px;
-    }
-
-    .slider-track-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .slider-pass-mark {
-      position: absolute;
-      left: 40%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 2px;
-      height: 12px;
-      background: rgba(224, 99, 110, 0.65);
-      border-radius: 1px;
-      pointer-events: none;
-    }
-
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .slider-value {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .slider-value input[type="number"] {
-      width: 64px;
-      min-height: 32px;
-      padding: 3px 6px;
-      text-align: center;
-    }
-
-    .fail-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--red-text);
-      background: var(--red-soft);
-      border: 1px solid rgba(224, 99, 110, 0.45);
-      border-radius: 6px;
-      padding: 1px 6px;
-    }
-
-    /* Range slider (bigger, touch friendly) */
-    input[type="range"] {
-      position: relative;
-      z-index: 1;
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 28px;
-      background: transparent;
-      cursor: pointer;
-      touch-action: pan-y;
-      --pct: 50%;
-      --fill: var(--accent);
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 6px;
-      border-radius: 999px;
-      background: linear-gradient(to right, var(--fill) 0 var(--pct), var(--border) var(--pct) 100%);
-    }
-
-    input[type="range"]::-moz-range-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-    }
-
-    input[type="range"]::-moz-range-progress {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--fill);
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      margin-top: -7px;
-      border-radius: 50%;
-      background: #e6e8ec;
-      border: 3px solid var(--fill);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-      transition: transform 0.1s ease;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #e6e8ec;
-      border: 3px solid var(--fill);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
-
-    input[type="range"]:focus { outline: none; }
-    input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--accent-soft); }
-
-    @media (pointer: coarse) {
-      input[type="range"] { height: 36px; }
-      input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -10px; }
-      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
-    }
-
-    /* ESE Marks Required — larger, scannable, clickable tiles */
-    .targets-section {
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .targets-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .targets-title {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .targets-hint {
-      font-size: 0.7rem;
-      color: var(--muted);
-      opacity: 0.75;
-    }
-
-    .targets-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .target-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 10px 8px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-      touch-action: manipulation;
-    }
-
-    .target-tile:active:not(:disabled) { transform: scale(0.97); }
-
-    @media (hover: hover) {
-      .target-tile:hover:not(:disabled) {
-        background: var(--surface-3);
-        border-color: var(--accent);
+      .btn:hover {
+        background: rgba(78, 168, 222, 0.24);
+        border-color: var(--accent-bright);
         transform: translateY(-1px);
       }
     }
 
-    .target-tile:disabled {
-      cursor: default;
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    .target-grade {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .target-mark {
-      font-size: 1.12rem;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .target-mark small {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .target-tile.met {
-      background: var(--green-soft);
-      border-color: rgba(52, 199, 123, 0.42);
-    }
-
-    .target-tile.met .target-grade { color: var(--green-text); }
-    .target-tile.met .target-mark { color: var(--green-text); }
-    .target-tile.met .target-mark small { color: rgba(110, 231, 168, 0.75); }
-
-    .target-tile.impossible {
-      background: rgba(224, 99, 110, 0.08);
-      border-color: rgba(224, 99, 110, 0.28);
-      opacity: 0.9;
-    }
-
-    .target-tile.impossible .target-mark {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--red-text);
-    }
-
-    /* Combined table */
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    tbody tr { transition: background 0.15s ease; }
-    @media (hover: hover) { tbody tr:hover { background: var(--surface-2); } }
-
-    tfoot td { font-weight: 800; border-bottom: none; border-top: 2px solid var(--border); }
-
-    .sem-divider td {
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 8px 12px;
-    }
-
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-
+    /* Footer */
     .footer-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(50, 63, 86, 0.45);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 6px 16px;
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(50, 63, 86, 0.45);
     }
 
     .note {
@@ -846,907 +262,82 @@
       .credits:hover { opacity: 0.78; }
     }
 
-    .hidden { display: none !important; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 20px);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-      max-width: calc(100vw - 32px);
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-
-    .toast button {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 6px;
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(116, 192, 240, 0.65); }
+      70%  { box-shadow: 0 0 0 8px rgba(116, 192, 240, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(116, 192, 240, 0); }
     }
 
-    /* ---------- Tablet ---------- */
-    @media (max-width: 860px) {
-      .chart-row { grid-template-columns: minmax(110px, 180px) 1fr 76px; gap: 10px; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
-    /* ---------- Mobile ---------- */
-    @media (max-width: 640px) {
-      body { padding-top: 14px; }
-
-      header { gap: 12px; margin-bottom: 8px; padding-bottom: 12px; }
-      .title-group { flex-basis: 100%; }
-      .title-group p { font-size: 0.78rem; }
-      .top-controls { width: 100%; }
-      .top-controls .btn { flex: 1; }
-
-      .tabs-wrap { margin-bottom: 14px; }
-      .tab-btn { padding: 8px 12px; font-size: 0.84rem; }
-
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-      .kpi-card:first-child { grid-column: 1 / -1; }
-      .kpi-card { padding: 12px 14px; border-radius: 12px; }
-      .kpi-label { font-size: 0.66rem; }
-      .kpi-value { font-size: 1.45rem; }
-      .kpi-value small { font-size: 0.8rem; }
-      .kpi-sub { font-size: 0.72rem; }
-
-      .toolbar { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; margin-bottom: 14px; }
-      .toolbar-group { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .toolbar-label { grid-column: 1 / -1; }
-      .toolbar-group .btn { padding: 8px 6px; font-size: 0.8rem; white-space: normal; line-height: 1.2; }
-
-      .panel { padding: 14px; margin-bottom: 14px; }
-
-      .chart-rows { gap: 14px; }
-      .chart-row {
-        grid-template-columns: 1fr auto;
-        grid-template-areas: "label score" "bar bar";
-        gap: 4px 8px;
-      }
-      .bar-track { height: 16px; }
-
-      .cards-grid { gap: 12px; }
-      .course-card { padding: 14px; }
-
-      .targets-grid { gap: 6px; }
-      .target-tile { padding: 9px 6px; }
-      .target-mark { font-size: 1.05rem; }
-
-      /* 16px inputs stop iOS from auto-zooming on focus */
-      input[type="number"] { font-size: 16px; min-height: 42px; }
-      .slider-value input[type="number"] { min-height: 36px; width: 70px; }
-
-      /* Combined table -> stacked cards */
-      .table-wrap { overflow: visible; }
-      table, tbody, tfoot, tr, td { display: block; width: 100%; }
-      thead { display: none; }
-      tbody tr:not(.sem-divider), tfoot tr {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px 8px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      tbody tr td, tfoot td { border: none; padding: 0; text-align: left; }
-      tbody tr td.c-course { grid-column: 1 / -1; font-weight: 700; }
-      tbody tr td[data-label]::before, tfoot td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        font-size: 0.66rem;
-        color: var(--muted);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      .sem-divider { border-radius: 8px; overflow: hidden; margin-top: 6px; }
-      .sem-divider td { border-radius: 8px; }
-      tfoot tr { border-top: 2px solid var(--border); border-bottom: none; }
-      tfoot td.f-title { grid-column: 1 / -1; }
-      tfoot td.f-empty { display: none; }
+    @keyframes slide {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
     }
 
-    @media (max-width: 360px) {
-      .kpi-value { font-size: 1.25rem; }
-      .inputs-row { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 480px) {
+      .card { padding: 26px 20px 24px; border-radius: 16px; }
+      .btn { width: 100%; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .progress-bar { width: 65%; left: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="title-group">
-        <h1>SNUC B.Tech AI &amp; DS (R2025) — SGPA &amp; CGPA Calculator</h1>
-        <p>10-Point Absolute Scale • O (91+) • A+ (81+) • A (71+) • B+ (61+) • B (51+) • P (41+) • Min 40/100 in ESE</p>
+  <main>
+    <section class="card" aria-live="polite">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Updating
       </div>
-      <div class="top-controls">
-        <button class="btn" id="clearBtn" type="button" title="Set marks on this tab to 0">Clear All</button>
-        <button class="btn danger" id="resetBtn" type="button" title="Reset all marks to defaults">Reset Defaults</button>
+
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
       </div>
-    </header>
 
-    <div class="tabs-wrap" id="tabsWrap">
-      <div class="tabs" role="tablist" aria-label="Semester">
-        <button class="tab-btn active" role="tab" data-tab="sem1" type="button">Semester I <span class="tab-sub">· 21 Cr</span></button>
-        <button class="tab-btn" role="tab" data-tab="sem2" type="button">Semester II <span class="tab-sub">· 23 Cr</span></button>
-        <button class="tab-btn" role="tab" data-tab="combined" type="button">1st Year CGPA <span class="tab-sub">· 44 Cr</span></button>
+      <p class="eyebrow">SNUC B.Tech AI &amp; DS (R2025)</p>
+      <h1>We're Updating the Calculator</h1>
+      <p class="desc">
+        Applying the latest course weightages and improvements. This will only take a moment — please check back shortly.
+      </p>
+
+      <div class="progress-track" role="progressbar" aria-label="Update in progress">
+        <div class="progress-bar"></div>
       </div>
-    </div>
 
-    <!-- KPI Cards -->
-    <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
-
-    <!-- Toolbar (Sem 1 & Sem 2) -->
-    <div class="toolbar" id="toolbar">
-      <span class="toolbar-label">Quick Fill</span>
-      <div class="toolbar-group" id="presetGroup">
-        <button class="btn" data-preset="allA" type="button">All A (8.0)</button>
-        <button class="btn" data-preset="allAp" type="button">All A+ (9.0)</button>
-        <button class="btn" data-preset="allO" type="button">All O (10)</button>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--accent)"></i>Course Weightages</span>
+        <span class="chip"><i style="background:var(--green)"></i>Grade Accuracy</span>
+        <span class="chip"><i style="background:var(--purple)"></i>UI Polish</span>
       </div>
-    </div>
 
-    <!-- Chart Panel -->
-    <div class="panel" id="chartPanel">
-      <div class="panel-title">
-        <span id="chartTitle">Projected Final Marks (out of 100)</span>
-        <div class="legend">
-          <span><i class="dot" style="background:var(--accent)"></i> 71 (A)</span>
-          <span><i class="dot" style="background:var(--green)"></i> 81 (A+)</span>
-          <span><i class="dot" style="background:var(--purple)"></i> 91 (O)</span>
-        </div>
+      <div class="actions">
+        <button class="btn" type="button" onclick="location.reload()">
+          Check Again
+        </button>
       </div>
-      <div class="chart-rows" id="chartRows"></div>
-    </div>
-
-    <!-- Course Cards -->
-    <div class="cards-grid" id="cardsGrid"></div>
-
-    <!-- Combined 1st Year Summary -->
-    <div class="panel hidden" id="combinedPanel">
-      <div class="panel-title">1st Year Combined Breakdown <span style="color:var(--muted);font-weight:500;font-size:0.82rem">44 CGPA Credits • EAA Excluded</span></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Course</th>
-              <th class="num">Credits</th>
-              <th class="num">Total</th>
-              <th class="num">Grade</th>
-              <th class="num">Points</th>
-            </tr>
-          </thead>
-          <tbody id="combinedTableBody"></tbody>
-          <tfoot id="combinedTableFoot"></tfoot>
-        </table>
-      </div>
-    </div>
-
-    <footer class="footer-bar">
-      <p class="note">Auto-saved locally • Totals rounded to nearest integer (SNUC R2025) • Leave CIA 2 blank for single-CIA courses • EAA excluded</p>
-      <p class="credits">by Sivasujay</p>
-    </footer>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span id="toastMsg"></span>
-    <button type="button" id="toastUndo">Undo</button>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "snuc_aids_r2025_calc_v2";
-
-    const DEFAULT_STATE = {
-      activeTab: "sem1",
-      sem1: [
-        { id: "eng",   name: "Communicative English",                credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "math1", name: "Mathematics I",                        credits: 4, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "cprog", name: "Programming in C + Lab",               credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
-        { id: "dd",    name: "Digital Design + Lab",                 credits: 3, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
-        { id: "ds",    name: "Foundations of Data Science + Lab",    credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
-        { id: "coa",   name: "Computer Organization & Architecture", credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 }
-      ],
-      sem2: [
-        { id: "tw",     name: "Technical Writing",            credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "math2",  name: "Mathematics II",               credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "dsa",    name: "Data Structures + Lab",        credits: 4, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
-        { id: "phy",    name: "Engineering Physics",          credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "oop",    name: "OOP in C++ + Lab",             credits: 3, type: "theory_lab", cia1: 17, cia2: 17, mid: 42, lab: 36, ese: 80 },
-        { id: "dm",     name: "Discrete Mathematics",         credits: 3, type: "theory",     cia1: 17, cia2: 17, mid: 42, lab: 0,  ese: 80 },
-        { id: "phylab", name: "Engineering Physics Lab",      credits: 2, type: "pure_lab",   labCia: 52, labEse: 34 },
-        { id: "viz",    name: "Tools for Data Visualization", credits: 2, type: "pure_lab",   labCia: 52, labEse: 34 }
-      ]
-    };
-
-    const LIMITS = { cia1: 20, cia2: 20, mid: 50, lab: 40, ese: 100, labCia: 60, labEse: 40 };
-
-    const clone = (o) => JSON.parse(JSON.stringify(o));
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return clone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.sem1) || !Array.isArray(parsed.sem2)) return clone(DEFAULT_STATE);
-        return { ...clone(DEFAULT_STATE), ...parsed };
-      } catch {
-        return clone(DEFAULT_STATE);
-      }
-    }
-
-    let state = loadState();
-
-    let saveTimer = null;
-    function saveState() {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-      }, 150);
-    }
-
-    function clamp(val, min, max) {
-      const n = Number(val);
-      if (Number.isNaN(n)) return min;
-      return Math.min(max, Math.max(min, n));
-    }
-
-    const fmt = (n) => (Math.round(n * 10) / 10).toString();
-
-    /* ---------------- Calculations ---------------- */
-    function getAvgCia(c) {
-      return c.cia2 === null || c.cia2 === "" || c.cia2 === undefined
-        ? c.cia1
-        : (c.cia1 + c.cia2) / 2;
-    }
-
-    function calcCourse(c) {
-      let total = 0;
-      let internalLabel = "";
-      let eseFail = false;
-
-      if (c.type === "pure_lab") {
-        total = c.labCia + c.labEse;
-        internalLabel = `Lab CIA ${fmt(c.labCia)}/60 • Lab ESE ${fmt(c.labEse)}/40`;
-        eseFail = c.labEse < 16;
-      } else if (c.id === "ds") {
-        // Foundations of Data Science: 60% Theory (10% Att [full] + 20% CIA1 + 20% CIA2 + 20% Mid + 30% ESE) + 40% Lab
-        const avgCia = getAvgCia(c);
-        const att = 6; // 10% of 60 (full marks)
-        const thInt = att + (avgCia / 20) * 24 + (c.mid / 50) * 12; // out of 42
-        total = thInt + c.lab + (c.ese / 100) * 18;
-        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
-        internalLabel = `Theory Int ${thInt.toFixed(1)}/42 (incl. 6/6 Att${ciaNote}) • Lab ${fmt(c.lab)}/40`;
-        eseFail = c.ese < 40;
-      } else if (c.type === "theory_lab") {
-        const avgCia = getAvgCia(c);
-        const thInt = (avgCia / 20) * 10 + (c.mid / 50) * 20;
-        total = thInt + c.lab + (c.ese / 100) * 30;
-        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
-        internalLabel = `Theory Int ${thInt.toFixed(1)}/30${ciaNote} • Lab ${fmt(c.lab)}/40`;
-        eseFail = c.ese < 40;
-      } else {
-        const avgCia = getAvgCia(c);
-        const internal = avgCia + (c.mid / 50) * 30;
-        total = internal + (c.ese / 100) * 50;
-        const ciaNote = c.cia2 === null ? " (1 CIA)" : "";
-        internalLabel = `Internal ${internal.toFixed(1)}/50${ciaNote}`;
-        eseFail = c.ese < 40;
-      }
-
-      const raw = Math.round(total * 10) / 10;
-      const rounded = Math.round(total);
-      let grade = "RA", gp = 0, cls = "g-RA", color = "#e0636e";
-
-      if (!eseFail) {
-        if (rounded >= 91)      { grade = "O";  gp = 10; cls = "g-O";  color = "#a07cf0"; }
-        else if (rounded >= 81) { grade = "A+"; gp = 9;  cls = "g-Ap"; color = "#34c77b"; }
-        else if (rounded >= 71) { grade = "A";  gp = 8;  cls = "g-A";  color = "#4ea8de"; }
-        else if (rounded >= 61) { grade = "B+"; gp = 7;  cls = "g-Bp"; color = "#e9a83b"; }
-        else if (rounded >= 51) { grade = "B";  gp = 6;  cls = "g-B";  color = "#e5854b"; }
-        else if (rounded >= 41) { grade = "P";  gp = 5;  cls = "g-P";  color = "#8c9bb3"; }
-      }
-
-      // Required ESE for A (71), A+ (81), O (91) — accounts for SNUC whole-integer rounding (thresh - 0.5)
-      const targets = {};
-      if (c.type !== "pure_lab") {
-        const avgCia = getAvgCia(c);
-        let secured, weight;
-        if (c.id === "ds") {
-          secured = 6 + (avgCia / 20) * 24 + (c.mid / 50) * 12 + c.lab;
-          weight = 0.18; // 30% of 60
-        } else if (c.type === "theory_lab") {
-          secured = (avgCia / 20) * 10 + (c.mid / 50) * 20 + c.lab;
-          weight = 0.30;
-        } else {
-          secured = avgCia + (c.mid / 50) * 30;
-          weight = 0.50;
-        }
-
-        for (const [label, thresh] of [["A", 71], ["A+", 81], ["O", 91]]) {
-          const req = Math.max(40, Math.ceil((thresh - 0.5 - secured) / weight - 1e-9));
-          if (req > 100) targets[label] = { req: null, max: 100, impossible: true, met: false };
-          else targets[label] = { req, max: 100, impossible: false, met: c.ese >= req };
-        }
-      } else {
-        const tA = { A: 71, "A+": 81, O: 91 };
-        for (const [label, thresh] of Object.entries(tA)) {
-          const req = Math.max(16, Math.ceil(thresh - 0.5 - c.labCia - 1e-9));
-          if (req > 40) targets[label] = { req: null, max: 40, impossible: true, met: false };
-          else targets[label] = { req, max: 40, impossible: false, met: c.labEse >= req };
-        }
-      }
-
-      return { total: rounded, raw, grade, gp, cls, color, internalLabel, targets, eseFail };
-    }
-
-    function calcSemester(courses) {
-      let totalCredits = 0;
-      let totalPoints = 0;
-      const results = courses.map(c => {
-        const res = calcCourse(c);
-        totalCredits += c.credits;
-        totalPoints += c.credits * res.gp;
-        return { course: c, res };
-      });
-      const sgpa = totalCredits ? totalPoints / totalCredits : 0;
-      const targetPoints = totalCredits * 9;
-      return { results, totalCredits, totalPoints, sgpa, targetPoints, diff: totalPoints - targetPoints };
-    }
-
-    const getStats = () => ({ sem1: calcSemester(state.sem1), sem2: calcSemester(state.sem2) });
-
-    /* ---------------- Rendering ---------------- */
-    function kpiCard(label, valueHtml, valueCls, sub, idx, animate) {
-      const anim = animate ? ` anim-in" style="--d:${idx * 45}ms"` : `"`;
-      return `
-        <div class="kpi-card${anim}>
-          <div class="kpi-label">${label}</div>
-          <div class="kpi-value ${valueCls}">${valueHtml}</div>
-          <div class="kpi-sub">${sub}</div>
-        </div>`;
-    }
-
-    function renderKPIs(stats, animate = false) {
-      const { sem1, sem2 } = stats;
-      const combCredits = sem1.totalCredits + sem2.totalCredits;
-      const combPoints = sem1.totalPoints + sem2.totalPoints;
-      const combTarget = combCredits * 9;
-      const combCgpa = combCredits ? combPoints / combCredits : 0;
-      const combDiff = combPoints - combTarget;
-      const sign = (n) => (n >= 0 ? "+" : "");
-      const active = state.activeTab === "sem1" ? sem1 : state.activeTab === "sem2" ? sem2 : null;
-      let html;
-
-      if (active) {
-        const semLabel = state.activeTab === "sem1" ? "Semester I SGPA" : "Semester II SGPA";
-        const statusCls = active.sgpa >= 9.0 ? "status-ok" : active.sgpa >= 8.5 ? "status-warn" : "status-bad";
-        const diffCls = active.diff >= 0 ? "status-ok" : "status-bad";
-        html =
-          kpiCard(semLabel, active.sgpa.toFixed(2), statusCls, active.sgpa >= 9.0 ? "On track for 9.0+" : "Below 9.0 target", 0, animate) +
-          kpiCard("Credit Points", `${active.totalPoints} <small>/ ${active.targetPoints}</small>`, "", `<span class="${diffCls}">${sign(active.diff)}${active.diff}</span> vs 9.0 target • ${active.totalCredits} cr`, 1, animate) +
-          kpiCard("1st Year CGPA", combCgpa.toFixed(2), combCgpa >= 9.0 ? "status-ok" : "status-warn", `${combPoints} / ${combTarget} pts • ${combCredits} cr`, 2, animate);
-      } else {
-        const diffCls = combDiff >= 0 ? "status-ok" : "status-bad";
-        html =
-          kpiCard("1st Year CGPA", combCgpa.toFixed(2), combCgpa >= 9.0 ? "status-ok" : "status-warn", `<span class="${diffCls}">${sign(combDiff)}${combDiff}</span> vs 9.0 • ${combPoints} / ${combTarget} pts`, 0, animate) +
-          kpiCard("Semester I SGPA", sem1.sgpa.toFixed(2), "", `${sem1.totalPoints} / ${sem1.targetPoints} pts • ${sem1.totalCredits} cr`, 1, animate) +
-          kpiCard("Semester II SGPA", sem2.sgpa.toFixed(2), "", `${sem2.totalPoints} / ${sem2.targetPoints} pts • ${sem2.totalCredits} cr`, 2, animate);
-      }
-      document.getElementById("kpiGrid").innerHTML = html;
-    }
-
-    function renderChart(stats) {
-      const container = document.getElementById("chartRows");
-      const key = state.activeTab;
-
-      // Rebuild structure only when the semester changes; otherwise update in place so bars animate.
-      if (container.dataset.sem !== key || container.children.length !== stats.results.length) {
-        container.dataset.sem = key;
-        container.innerHTML = stats.results.map(({ course }) => `
-          <div class="chart-row">
-            <div class="chart-label" title="${course.name}">${course.name} <span class="cr">(${course.credits} cr)</span></div>
-            <div class="bar-track">
-              <div class="bar-fill"></div>
-              <div class="threshold-line t71" title="A (71)"></div>
-              <div class="threshold-line t81" title="A+ (81)"></div>
-              <div class="threshold-line t91" title="O (91)"></div>
-            </div>
-            <div class="chart-score"></div>
-          </div>`).join("");
-        // force layout so first width change animates
-        void container.offsetWidth;
-      }
-
-      stats.results.forEach(({ res }, i) => {
-        const row = container.children[i];
-        const fill = row.querySelector(".bar-fill");
-        fill.style.width = Math.min(100, Math.max(0, res.total)) + "%";
-        fill.style.backgroundColor = res.color;
-        const scoreEl = row.querySelector(".chart-score");
-        scoreEl.title = `Exact: ${res.raw.toFixed(1)} → Rounded: ${res.total}`;
-        scoreEl.innerHTML = `${res.total} <span style="color:${res.color}">${res.grade}</span>`;
-      });
-    }
-
-    function numField(semKey, idx, field, label, value) {
-      const id = `f-${semKey}-${idx}-${field}`;
-      if (field === "cia2") {
-        const isSkipped = value === null || value === "" || value === undefined;
-        return `
-          <div class="field">
-            <label for="${id}">
-              <span>${label}</span>
-              <button type="button" class="cia-toggle js-cia2-toggle" data-sem="${semKey}" data-idx="${idx}"
-                title="${isSkipped ? "Re-enable CIA 2" : "Skip CIA 2 (Single-CIA course)"}">${isSkipped ? "+Add" : "1 CIA"}</button>
-            </label>
-            <input id="${id}" type="number" inputmode="decimal" min="0" max="${LIMITS[field]}" step="0.5"
-              value="${isSkipped ? "" : value}" placeholder="1 CIA" class="${isSkipped ? "is-skipped" : ""}"
-              data-sem="${semKey}" data-idx="${idx}" data-field="${field}" />
-          </div>`;
-      }
-      return `
-        <div class="field">
-          <label for="${id}">${label}</label>
-          <input id="${id}" type="number" inputmode="decimal" min="0" max="${LIMITS[field]}" step="0.5" value="${value}"
-            data-sem="${semKey}" data-idx="${idx}" data-field="${field}" />
-        </div>`;
-    }
-
-    function sliderBlock(semKey, idx, field, title, value) {
-      const max = LIMITS[field];
-      return `
-        <div class="slider-block">
-          <div class="slider-top">
-            <span>${title}</span>
-            <span class="slider-value">
-              <span class="js-fail"></span>
-              <input type="number" inputmode="decimal" min="0" max="${max}" step="1" value="${value}"
-                aria-label="${title} value" data-sem="${semKey}" data-idx="${idx}" data-field="${field}" />
-              <span style="color:var(--muted)">/ ${max}</span>
-            </span>
-          </div>
-          <div class="slider-track-wrap">
-            <span class="slider-pass-mark" title="Minimum pass (40%)"></span>
-            <input type="range" min="0" max="${max}" step="1" value="${value}" aria-label="${title}"
-              data-sem="${semKey}" data-idx="${idx}" data-field="${field}" />
-          </div>
-        </div>`;
-    }
-
-    function cardHTML(semKey, course, idx) {
-      let body;
-      if (course.type === "pure_lab") {
-        body = `
-          <div class="inputs-row">
-            ${numField(semKey, idx, "labCia", "Lab CIA (/60)", course.labCia)}
-          </div>
-          ${sliderBlock(semKey, idx, "labEse", "Lab End-Sem (ESE)", course.labEse)}`;
-      } else {
-        const showLab = course.type === "theory_lab";
-        body = `
-          <div class="inputs-row">
-            ${numField(semKey, idx, "cia1", "CIA 1 (/20)", course.cia1)}
-            ${numField(semKey, idx, "cia2", "CIA 2 (/20)", course.cia2)}
-            ${numField(semKey, idx, "mid", "Mid-Sem (/50)", course.mid)}
-            ${showLab ? numField(semKey, idx, "lab", "Lab (/40)", course.lab) : ""}
-          </div>
-          ${sliderBlock(semKey, idx, "ese", "End-Sem Exam (ESE)", course.ese)}`;
-      }
-
-      return `
-        <div class="course-card anim-in" style="--d:${idx * 35}ms" data-sem="${semKey}" data-idx="${idx}">
-          <div class="course-header">
-            <div>
-              <div class="course-name">${course.name}</div>
-              <div class="course-meta js-meta"></div>
-            </div>
-            <span class="grade-pill js-pill"></span>
-          </div>
-          ${body}
-          <div class="targets-section js-targets"></div>
-        </div>`;
-    }
-
-    function setRangeFill(range, color) {
-      const pct = (Number(range.value) / Number(range.max)) * 100;
-      range.style.setProperty("--pct", pct + "%");
-      if (color) range.style.setProperty("--fill", color);
-    }
-
-    // Update the dynamic parts of a card without touching inputs (keeps focus/drag intact).
-    function updateCard(card, course, res, animateGrade = false) {
-      const pill = card.querySelector(".js-pill");
-      const prevGrade = pill.dataset.grade;
-      pill.dataset.grade = res.grade;
-      pill.className = "grade-pill js-pill " + res.cls;
-      pill.title = `Exact: ${res.raw.toFixed(1)} → Rounded: ${res.total}`;
-      pill.textContent = `${res.grade} • ${res.total}`;
-      if (animateGrade && prevGrade && prevGrade !== res.grade) {
-        void pill.offsetWidth;
-        pill.classList.add("pill-pop");
-      }
-
-      const cia2Input = card.querySelector('[data-field="cia2"]');
-      const cia2Btn = card.querySelector(".js-cia2-toggle");
-      if (cia2Input && cia2Btn) {
-        const isSkipped = course.cia2 === null;
-        cia2Input.classList.toggle("is-skipped", isSkipped);
-        cia2Btn.textContent = isSkipped ? "+Add" : "1 CIA";
-        cia2Btn.title = isSkipped ? "Re-enable CIA 2" : "Skip CIA 2 (Single-CIA course)";
-      }
-
-      card.querySelector(".js-meta").textContent =
-        course.type === "pure_lab"
-          ? `${course.credits} Cr • Pure Lab`
-          : `${course.credits} Cr • ${res.internalLabel}`;
-
-      card.classList.toggle("failing", res.eseFail);
-
-      const fail = card.querySelector(".js-fail");
-      if (fail) {
-        const minEse = course.type === "pure_lab" ? 16 : 40;
-        fail.innerHTML = res.eseFail ? `<span class="fail-tag">Fail &lt; ${minEse}</span>` : "";
-      }
-
-      const range = card.querySelector('input[type="range"]');
-      if (range) setRangeFill(range, res.eseFail ? "var(--red)" : "var(--accent)");
-
-      const t = res.targets;
-      const eseField = course.type === "pure_lab" ? "labEse" : "ese";
-      const targetHeading = course.type === "pure_lab" ? "Lab ESE Required" : "ESE Marks Required";
-      card.querySelector(".js-targets").innerHTML = `
-        <div class="targets-header">
-          <span class="targets-title">${targetHeading}</span>
-        </div>
-        <div class="targets-grid">
-          ${["A", "A+", "O"].map(g => {
-            const item = t[g];
-            const cls = item.impossible ? "impossible" : item.met ? "met" : "";
-            const body = item.impossible
-              ? `<span class="target-mark">Not possible</span>`
-              : `<span class="target-mark">${item.req}<small>/${item.max}</small></span>`;
-            const title = item.impossible
-              ? `Cannot reach ${g} even with full ESE`
-              : `Click to set ESE to ${item.req}/${item.max} for ${g}`;
-            return `
-              <button type="button" class="target-tile ${cls}" ${item.impossible ? "disabled" : ""}
-                data-set-field="${eseField}" data-set-val="${item.req ?? ""}" title="${title}">
-                <span class="target-grade">${g}${item.met ? " ✓" : ""}</span>
-                ${body}
-              </button>`;
-          }).join("")}
-        </div>`;
-    }
-
-    function renderCards(semKey, stats) {
-      const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = state[semKey].map((c, i) => cardHTML(semKey, c, i)).join("");
-      stats.results.forEach(({ course, res }, i) => updateCard(grid.children[i], course, res, false));
-    }
-
-    function renderCombined(stats) {
-      const { sem1, sem2 } = stats;
-      const row = ({ course, res }) => `
-        <tr>
-          <td class="c-course">${course.name}</td>
-          <td class="num" data-label="Credits">${course.credits}</td>
-          <td class="num" data-label="Total" title="Exact: ${res.raw.toFixed(1)}">${res.total}</td>
-          <td class="num" data-label="Grade"><span class="grade-pill ${res.cls}">${res.grade} · ${res.gp}</span></td>
-          <td class="num" data-label="Points"><strong>${course.credits * res.gp}</strong></td>
-        </tr>`;
-
-      const divider = (label, s) =>
-        `<tr class="sem-divider"><td colspan="5">${label} — SGPA ${s.sgpa.toFixed(2)} • ${s.totalPoints} pts</td></tr>`;
-
-      document.getElementById("combinedTableBody").innerHTML =
-        divider("Semester I", sem1) + sem1.results.map(row).join("") +
-        divider("Semester II", sem2) + sem2.results.map(row).join("");
-
-      const credits = sem1.totalCredits + sem2.totalCredits;
-      const points = sem1.totalPoints + sem2.totalPoints;
-      document.getElementById("combinedTableFoot").innerHTML = `
-        <tr>
-          <td class="f-title">Total — CGPA ${(credits ? points / credits : 0).toFixed(2)}</td>
-          <td class="num" data-label="Credits">${credits}</td>
-          <td class="f-empty"></td>
-          <td class="f-empty"></td>
-          <td class="num" data-label="Points">${points} / ${credits * 9}</td>
-        </tr>`;
-    }
-
-    function replayAnim(el) {
-      el.classList.remove("anim-in");
-      void el.offsetWidth;
-      el.classList.add("anim-in");
-    }
-
-    function render() {
-      const stats = getStats();
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        const on = btn.dataset.tab === state.activeTab;
-        btn.classList.toggle("active", on);
-        btn.setAttribute("aria-selected", on ? "true" : "false");
-      });
-
-      renderKPIs(stats, true);
-
-      const isCombined = state.activeTab === "combined";
-      const toolbar = document.getElementById("toolbar");
-      const chartPanel = document.getElementById("chartPanel");
-      const cardsGrid = document.getElementById("cardsGrid");
-      const combinedPanel = document.getElementById("combinedPanel");
-
-      toolbar.classList.toggle("hidden", isCombined);
-      chartPanel.classList.toggle("hidden", isCombined);
-      cardsGrid.classList.toggle("hidden", isCombined);
-      combinedPanel.classList.toggle("hidden", !isCombined);
-
-      if (isCombined) {
-        renderCombined(stats);
-        replayAnim(combinedPanel);
-      } else {
-        const active = stats[state.activeTab];
-        document.getElementById("chartTitle").textContent =
-          (state.activeTab === "sem1" ? "Semester I" : "Semester II") + " — Projected Final Marks";
-        renderChart(active);
-        renderCards(state.activeTab, active);
-      }
-    }
-
-    /* ---------------- Undo toast ---------------- */
-    let undoSnapshot = null;
-    let toastTimer = null;
-    const toast = document.getElementById("toast");
-
-    function snapshotAndToast(msg) {
-      undoSnapshot = clone(state);
-      return () => {
-        document.getElementById("toastMsg").textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
-      };
-    }
-
-    document.getElementById("toastUndo").addEventListener("click", () => {
-      if (!undoSnapshot) return;
-      state = undoSnapshot;
-      undoSnapshot = null;
-      toast.classList.remove("show");
-      saveState();
-      render();
-    });
-
-    /* ---------------- Events ---------------- */
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (state.activeTab === btn.dataset.tab) return;
-        state.activeTab = btn.dataset.tab;
-        saveState();
-        render();
-        btn.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-      });
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      const show = snapshotAndToast("All marks reset to defaults.");
-      const tab = state.activeTab;
-      state = clone(DEFAULT_STATE);
-      state.activeTab = tab;
-      saveState();
-      render();
-      show();
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      const targetSems = state.activeTab === "combined" ? ["sem1", "sem2"] : [state.activeTab];
-      const show = snapshotAndToast(state.activeTab === "combined" ? "Both semesters cleared." : "Semester cleared.");
-      targetSems.forEach(sem => {
-        state[sem].forEach(c => {
-          if (c.type === "pure_lab") { c.labCia = 0; c.labEse = 0; }
-          else { c.cia1 = 0; c.cia2 = c.cia2 === null ? null : 0; c.mid = 0; c.lab = 0; c.ese = 0; }
-        });
-      });
-      saveState();
-      render();
-      show();
-    });
-
-    const PRESETS = {
-      allA:  { cia: 15, mid: 38, lab: 32, ese: 70, labCia: 46, labEse: 30 },
-      allAp: { cia: 17, mid: 42, lab: 36, ese: 80, labCia: 52, labEse: 34 },
-      allO:  { cia: 19, mid: 47, lab: 39, ese: 92, labCia: 56, labEse: 38 }
-    };
-
-    document.querySelectorAll("[data-preset]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = PRESETS[btn.dataset.preset];
-        if (!p) return;
-        const semKey = state.activeTab === "sem2" ? "sem2" : "sem1";
-        state[semKey].forEach(c => {
-          if (c.type === "pure_lab") {
-            c.labCia = p.labCia; c.labEse = p.labEse;
-          } else {
-            c.cia1 = p.cia; c.cia2 = c.cia2 === null ? null : p.cia; c.mid = p.mid;
-            c.lab = c.type === "theory_lab" ? p.lab : 0;
-            c.ese = p.ese;
-          }
-        });
-        saveState();
-        render();
-      });
-    });
-
-    const cardsGrid = document.getElementById("cardsGrid");
-
-    // Live updates while typing / dragging — never rebuilds the card, so sliders keep working on touch.
-    cardsGrid.addEventListener("input", (e) => {
-      const el = e.target;
-      const { sem, field } = el.dataset;
-      const idx = Number(el.dataset.idx);
-      if (!sem || !field || Number.isNaN(idx)) return;
-
-      const max = LIMITS[field] ?? 100;
-      const raw = el.value;
-
-      if (el.type === "number") {
-        const n = Number(raw);
-        const bad = raw !== "" && (Number.isNaN(n) || n < 0 || n > max);
-        el.classList.toggle("invalid", bad);
-        if (raw === "") {
-          if (field === "cia2") {
-            state[sem][idx].cia2 = null;
-            saveState();
-            const card = el.closest(".course-card");
-            const stats = getStats();
-            updateCard(card, stats[sem].results[idx].course, stats[sem].results[idx].res, true);
-            renderChart(stats[sem]);
-            renderKPIs(stats);
-          }
-          return;
-        }
-      }
-
-      state[sem][idx][field] = clamp(raw, 0, max);
-      saveState();
-
-      // Keep paired inputs (number <-> slider) in sync
-      const card = el.closest(".course-card");
-      card.querySelectorAll(`[data-field="${field}"]`).forEach(other => {
-        if (other !== el) other.value = state[sem][idx][field];
-      });
-
-      const stats = getStats();
-      const active = stats[sem];
-      updateCard(card, active.results[idx].course, active.results[idx].res, true);
-      renderChart(active);
-      renderKPIs(stats);
-    });
-
-    // On blur, snap the visible value to what's actually being used.
-    cardsGrid.addEventListener("change", (e) => {
-      const el = e.target;
-      if (el.type !== "number") return;
-      const { sem, field } = el.dataset;
-      const idx = Number(el.dataset.idx);
-      if (!sem || !field || Number.isNaN(idx)) return;
-      if (el.value === "") {
-        if (field === "cia2") {
-          state[sem][idx].cia2 = null;
-          el.classList.remove("invalid");
-          saveState();
-          const stats = getStats();
-          updateCard(el.closest(".course-card"), stats[sem].results[idx].course, stats[sem].results[idx].res, true);
-          renderChart(stats[sem]);
-          renderKPIs(stats);
-          return;
-        }
-        state[sem][idx][field] = 0;
-        saveState();
-        const stats = getStats();
-        updateCard(el.closest(".course-card"), stats[sem].results[idx].course, stats[sem].results[idx].res, true);
-        renderChart(stats[sem]);
-        renderKPIs(stats);
-      }
-      el.value = state[sem][idx][field];
-      el.classList.remove("invalid");
-      el.closest(".course-card").querySelectorAll(`[data-field="${field}"]`).forEach(o => { o.value = state[sem][idx][field]; });
-    });
-
-    // Tap a target grade tile or single-CIA toggle
-    cardsGrid.addEventListener("click", (e) => {
-      const ciaToggle = e.target.closest(".js-cia2-toggle");
-      if (ciaToggle) {
-        e.preventDefault();
-        const sem = ciaToggle.dataset.sem;
-        const idx = Number(ciaToggle.dataset.idx);
-        if (!sem || Number.isNaN(idx)) return;
-        const c = state[sem][idx];
-        const card = ciaToggle.closest(".course-card");
-        const inp = card.querySelector('[data-field="cia2"]');
-        if (c.cia2 === null) {
-          c.cia2 = c.cia1;
-          if (inp) { inp.value = c.cia2; inp.focus(); }
-        } else {
-          c.cia2 = null;
-          if (inp) inp.value = "";
-        }
-        saveState();
-        const stats = getStats();
-        updateCard(card, stats[sem].results[idx].course, stats[sem].results[idx].res, true);
-        renderChart(stats[sem]);
-        renderKPIs(stats);
-        return;
-      }
-
-      const tile = e.target.closest(".target-tile");
-      if (!tile || tile.disabled) return;
-      const card = tile.closest(".course-card");
-      const sem = card?.dataset.sem;
-      const idx = Number(card?.dataset.idx);
-      const field = tile.dataset.setField;
-      const val = Number(tile.dataset.setVal);
-      if (!sem || Number.isNaN(idx) || !field || Number.isNaN(val)) return;
-
-      const max = LIMITS[field] ?? 100;
-      state[sem][idx][field] = clamp(val, 0, max);
-      saveState();
-
-      card.querySelectorAll(`[data-field="${field}"]`).forEach(inp => {
-        inp.value = state[sem][idx][field];
-        inp.classList.remove("invalid");
-      });
-
-      const stats = getStats();
-      const active = stats[sem];
-      updateCard(card, active.results[idx].course, active.results[idx].res, true);
-      renderChart(active);
-      renderKPIs(stats);
-    });
-
-    // Select the whole number on focus for quick overwriting
-    cardsGrid.addEventListener("focusin", (e) => {
-      if (e.target.type === "number") setTimeout(() => e.target.select(), 0);
-    });
-
-    // Enter moves to next field (handy on mobile keyboards)
-    cardsGrid.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" || e.target.type !== "number") return;
-      e.preventDefault();
-      const inputs = [...cardsGrid.querySelectorAll('input[type="number"]')];
-      const next = inputs[inputs.indexOf(e.target) + 1];
-      if (next) next.focus(); else e.target.blur();
-    });
-
-    // Border under sticky tabs once scrolled
-    const tabsWrap = document.getElementById("tabsWrap");
-    const onScroll = () => tabsWrap.classList.toggle("stuck", tabsWrap.getBoundingClientRect().top <= 0 && window.scrollY > 0);
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    render();
-  </script>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <p class="note">Your saved marks remain safe in your browser</p>
+    <p class="credits">by Sivasujay</p>
+  </footer>
 </body>
 </html>
